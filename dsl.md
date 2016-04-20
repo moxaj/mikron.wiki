@@ -1,5 +1,7 @@
 # seria DSL
 
+Here you can read about the built-in types from which you can assemble your own schemas.
+
 ## Primitive types
 
 #### `:s/byte`
@@ -53,9 +55,8 @@ Variable-length integer
 
 ## Composite types
 
-The second argument to each composite type (`<options>`) is a map of composite-specific
-options, and may be omitted. `:x`, `:y` and all `:xi`'s must be valid schemas.
----
+The second argument to each composite type (`<options>`) is a map of composite-specific options, and may be omitted. `:x`, `:y` and all `:xi`'s must be valid schemas.
+
 #### `[:s/list <options> :x]`
 A list where each element is an `:x`.
 
@@ -79,8 +80,7 @@ A tuple (fixed-length vector) where the first item is an `:x1`, the second is
 an `:x2`, ..., the nth is an `:xn`.
 
 #### `[:s/record <options> {:k1 :x1, ..., :kn :xn}]`
-A record (map with fixed keys) which has keys `:k1`, `:k2`, ..., `:kn` (all keywords)
-mapping to values of types `:x1`, `:x2`, ... `:xn`.
+A record (map with fixed keys) which has keys `:k1`, `:k2`, ..., `:kn` (all keywords) mapping to values of types `:x1`, `:x2`, ... `:xn`.
 
 Options:
 - `:constructor` (see: [constructor](#constructor))
@@ -90,10 +90,12 @@ Options:
 An `:x` or `nil`.
 
 #### `[:s/enum <options> [:k1 ... :kn]]`
-An enum with possible values `:k1`, `:k2`, ..., or `:kn` (all keywords).
+An enum of possible values `:k1`, `:k2`, ..., or `:kn` (all keywords).
 
-#### `[:s/multi <options> :f {:k1 :x1, ..., :kn :xn}]`
-A value which may be an `:x1`, `:x2`, ..., or an `:xn`. TODO
+#### `[:s/multi <options> f {:k1 :x1, ..., :kn :xn}]`
+A value which may be an `:x1`, `:x2`, ..., or an `:xn`. `f` must be a quoted symbol. At runtime, the function to which the symbol `f` resolves is called with
+the actual value `d`. If the result is `ki`, `d` will be handled as an instance
+of `xi`.
 
 ## Composite options
 
@@ -103,15 +105,16 @@ Sorting option for maps and sets. Possible values:
 
 - `nil`: no sorting
 - `:default`: default sorting
-- `:k`: TODO
+- any quoted symbol `f`: sorting by the function to which `f` resolves
+  (`'clojure.core/<` would mean default sorting)
 
 #### constructor
 
-TODO
+A quoted symbol which resolves to a `map->X` type record constructor.
 
 #### extends
 
-A vector of other `:record` types, from which the current `:record` will inherit
+A vector of other `:record` schemas, from which the current `:record` will inherit
 fields.
 
 ## Example schemas
