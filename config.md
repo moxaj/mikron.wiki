@@ -2,7 +2,7 @@
 
 The second form in your chosen namespace should be a map with the following keys:
 
-- `:schemas`: this is where you define your schemas, see [DSL](#https://github.com/moxaj/seria/wiki/dsl).
+- `:schemas`: this is where you define your schemas, see [DSL](https://github.com/moxaj/seria/wiki/dsl).
 - `:processors`: a subset of `[:pack :diff :gen]` (defaults to the full set).
   - `:pack`: (un)packing functions
   - `:diff`: (un)diffing functions
