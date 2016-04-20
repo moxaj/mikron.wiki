@@ -2,52 +2,52 @@
 
 ## Primitive types
 
-#### `:byte`
+#### `:s/byte`
 8-bit signed integer
 
-#### `:ubyte`
+#### `:s/ubyte`
 8-bit unsigned integer
 
-#### `:short`
+#### `:s/short`
 16-bit signed integer
 
-#### `:ushort`
+#### `:s/ushort`
 16-bit unsigned integer
 
-#### `:int`
+#### `:s/int`
 32-bit signed integer
 
-#### `:uint`
+#### `:s/uint`
 32-bit unsigned integer
 
-#### `:long`
+#### `:s/long`
 64-bit signed integer
 
-#### `:float`
+#### `:s/float`
 32-bit floating point
 
-#### `:double`
+#### `:s/double`
 64-bit floating point
 
-#### `:varint`
+#### `:s/varint`
 Variable-length integer
 
-#### `:char`
+#### `:s/char`
 16-bit unicode characer
 
-#### `:boolean`
+#### `:s/boolean`
 1-bit boolean
 
-#### `:string`
+#### `:s/string`
 **edn** character sequence
 
-#### `:keyword`
+#### `:s/keyword`
 **edn** keyword
 
-#### `:symbol`
+#### `:s/symbol`
 **edn** symbol
 
-#### `:any`
+#### `:s/any`
 **edn** value (any combination of **edn** lists, vectors, sets, maps, numbers,)
   characters, strings, keywords, symbols
 
@@ -56,81 +56,58 @@ Variable-length integer
 The second argument to each composite type (`<options>`) is a map of composite-specific
 options, and may be omitted. `:x`, `:y` and all `:xi`'s must be valid schemas.
 ---
-#### `[:list <options> :x]`
+#### `[:s/list <options> :x]`
 A list where each element is an `:x`.
 
-Options:
-- `:interp` (see: [interp](#interp))
-
-#### `[:vector <options> :x]`
+#### `[:s/vector <options> :x]`
 A vector where each element is an `:x`.
 
-Options:
-- `:interp` (see: [interp](#interp))
-
-#### `[:set <options> :x]`
+#### `[:s/set <options> :x]`
 A set where each element is an `:x`.
 
 Options:
 - `:sorted-by` (see: [sorted-by](#sorted-by))
 
-#### `[:map <options> :x :y]`
+#### `[:s/map <options> :x :y]`
 A map where each key is an `:x` and each value is an `:y`.
 
 Options:
-- `:interp` (see: [interp](#interp))
 - `:sorted-by` (see: [sorted-by](#sorted-by))
 
-#### `[:tuple <options> [:x1 ... :xn]]`
+#### `[:s/tuple <options> [:x1 ... :xn]]`
 A tuple (fixed-length vector) where the first item is an `:x1`, the second is
 an `:x2`, ..., the nth is an `:xn`.
 
-Options:
-- `:interp` (see: [interp](#interp))
-
-#### `[:record <options> {:k1 :x1, ..., :kn :xn}]`
+#### `[:s/record <options> {:k1 :x1, ..., :kn :xn}]`
 A record (map with fixed keys) which has keys `:k1`, `:k2`, ..., `:kn` (all keywords)
 mapping to values of types `:x1`, `:x2`, ... `:xn`.
 
 Options:
-- `:interp` (see: [interp](#interp))
 - `:constructor` (see: [constructor](#constructor))
 - `:extends` (see: [extends](#extends))
 
-#### `[:optional <options> :x]`
+#### `[:s/optional <options> :x]`
 An `:x` or `nil`.
 
-Options:
-- `:interp` (see: [interp](#interp))
-
-#### `[:enum <options> [:k1 ... :kn]]`
+#### `[:s/enum <options> [:k1 ... :kn]]`
 An enum with possible values `:k1`, `:k2`, ..., or `:kn` (all keywords).
 
-#### `[:multi <options> :f {:k1 :x1, ..., :kn :xn}]`
-A value which may be an `:x1`, `:x2`, ..., or an `:xn`. The function mapped to `:f`
-is called at runtime with the value as the sole argument, and the actual schema will
-be the `:xi` mapped to the result of the function call (`:ki`).
-
-Options:
-- `:interp` (see: [interp](#interp))
+#### `[:s/multi <options> :f {:k1 :x1, ..., :kn :xn}]`
+A value which may be an `:x1`, `:x2`, ..., or an `:xn`. TODO
 
 ## Composite options
-
-#### interp
 
 #### sorted-by
 
 Sorting option for maps and sets. Possible values:
 
-- `nil` or `:none`: no sorting
+- `nil`: no sorting
 - `:default`: default sorting
-- `:k`: a keyword other than `:none` or `:default`, as a reference to a function
-  provided at runtime
+- `:k`: TODO
 
 #### constructor
 
-A keyword reference to a `map->Record` function provided at runtime, if your
-record is an actual clojure record.
+TODO
 
 #### extends
 
@@ -140,26 +117,26 @@ fields.
 ## Example schemas
 ```
 ;; A list of strings
-{:my-list [:list :string]}
+{:my-list [:s/list :s/string]}
 
 ;; A vector of coordinates
-{:my-vector [:vector :coord]
- :coord     [:tuple [:float :float]]}
+{:my-vector [:s/vector :coord]
+ :coord     [:s/tuple [:s/float :s/float]]}
 
 ;; A map from ints to keywords
-{:my-map [:map :int :keyword]}
+{:my-map [:s/map :s/int :s/keyword]}
 
 ;; A record with a long field and a list of enums
-{:my-record [:record {:time  :long
-                      :enums [:list [:enum [:cat :dog :snake]]]}]}
+{:my-record [:s/record {:time  :s/long
+                        :enums [:s/list [:s/enum [:cat :dog :snake]]]}]}
 
 ;; box2d schemas
-{:coord    [:tuple [:float :float]]
- :fixture  [:record {:user-data [:record {:color :int}]
-                     :coords    [:list :coord]}]  
- :body     [:record {:user-data [:record {:id :int}]
-                     :position  :coord
-                     :angle     :float
-                     :body-type [:enum [:dynamic :static :kinetic]]
-                     :fixtures  [:list :fixture]}]}
+{:coord    [:s/tuple [:s/float :s/float]]
+ :fixture  [:s/record {:user-data [:s/record {:color :s/int}]
+                       :coords    [:s/list :coord]}]  
+ :body     [:s/record {:user-data [:s/record {:id :s/int}]
+                       :position  :coord
+                       :angle     :s/float
+                       :body-type [:s/enum [:dynamic :static :kinetic]]
+                       :fixtures  [:s/list :fixture]}]}
 ```
