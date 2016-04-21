@@ -1,4 +1,4 @@
-# seria
+# Welcome to the seria wiki!
 
 #### Features:
 - Efficient (de)serialization of edn values

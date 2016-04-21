@@ -84,6 +84,8 @@ Options:
 - `:constructor` (see: [constructor](#constructor))
 - `:extends` (see: [extends](#extends))
 
+## Misc. types
+
 #### `[:s/optional <options> :x]`
 An `:x` or `nil`.
 
@@ -95,7 +97,7 @@ A value which may be an `:x1`, `:x2`, ..., or an `:xn`. `f` must be a quoted sym
 the actual value `d`. If the result is `ki`, `d` will be handled as an instance
 of `xi`.
 
-## Composite options
+## Options
 
 #### sorted-by
 
