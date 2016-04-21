@@ -1,51 +1,51 @@
 ## Primitive types
 
-#### `:s/byte`
+#### `:byte`
 8-bit signed integer
 
-#### `:s/ubyte`
+#### `:ubyte`
 8-bit unsigned integer
 
-#### `:s/short`
+#### `:short`
 16-bit signed integer
 
-#### `:s/ushort`
+#### `:ushort`
 16-bit unsigned integer
 
-#### `:s/int`
+#### `:int`
 32-bit signed integer
 
-#### `:s/uint`
+#### `:uint`
 32-bit unsigned integer
 
-#### `:s/long`
+#### `:long`
 64-bit signed integer
 
-#### `:s/float`
+#### `:float`
 32-bit floating point
 
-#### `:s/double`
+#### `:double`
 64-bit floating point
 
-#### `:s/varint`
+#### `:varint`
 Variable-length integer
 
-#### `:s/char`
+#### `:char`
 16-bit unicode characer
 
-#### `:s/boolean`
+#### `:boolean`
 1-bit boolean
 
-#### `:s/string`
+#### `:string`
 **edn** character sequence
 
-#### `:s/keyword`
+#### `:keyword`
 **edn** keyword
 
-#### `:s/symbol`
+#### `:symbol`
 **edn** symbol
 
-#### `:s/any`
+#### `:any`
 **edn** value (any combination of **edn** lists, vectors, sets, maps, numbers,)
   characters, strings, keywords, symbols
 
@@ -53,29 +53,29 @@ Variable-length integer
 
 The second argument to each composite type (`<options>`) is a map of composite-specific options, and may be omitted. `:x`, `:y` and all `:xi`'s must be valid schemas.
 
-#### `[:s/list <options> :x]`
+#### `[:list <options> :x]`
 A list where each element is an `:x`.
 
-#### `[:s/vector <options> :x]`
+#### `[:vector <options> :x]`
 A vector where each element is an `:x`.
 
-#### `[:s/set <options> :x]`
+#### `[:set <options> :x]`
 A set where each element is an `:x`.
 
 Options:
 - `:sorted-by` (see: [sorted-by](#sorted-by))
 
-#### `[:s/map <options> :x :y]`
+#### `[:map <options> :x :y]`
 A map where each key is an `:x` and each value is an `:y`.
 
 Options:
 - `:sorted-by` (see: [sorted-by](#sorted-by))
 
-#### `[:s/tuple <options> [:x1 ... :xn]]`
+#### `[:tuple <options> [:x1 ... :xn]]`
 A tuple (fixed-length vector) where the first item is an `:x1`, the second is
 an `:x2`, ..., the nth is an `:xn`.
 
-#### `[:s/record <options> {:k1 :x1, ..., :kn :xn}]`
+#### `[:record <options> {:k1 :x1, ..., :kn :xn}]`
 A record (map with fixed keys) which has keys `:k1`, `:k2`, ..., `:kn` (all keywords) mapping to values of types `:x1`, `:x2`, ... `:xn`.
 
 Options:
@@ -84,13 +84,13 @@ Options:
 
 ## Misc. types
 
-#### `[:s/optional <options> :x]`
+#### `[:optional <options> :x]`
 An `:x` or `nil`.
 
-#### `[:s/enum <options> [:k1 ... :kn]]`
+#### `[:enum <options> [:k1 ... :kn]]`
 An enum of possible values `:k1`, `:k2`, ..., or `:kn` (all keywords).
 
-#### `[:s/multi <options> f {:k1 :x1, ..., :kn :xn}]`
+#### `[:multi <options> f {:k1 :x1, ..., :kn :xn}]`
 A value which may be an `:x1`, `:x2`, ..., or an `:xn`. `f` must be a quoted symbol. At runtime, the function to which the symbol `f` resolves is called with
 the actual value `d`. If the result is `ki`, `d` will be handled as an instance
 of `xi`.
@@ -118,28 +118,28 @@ fields.
 ## Example schemas
 ```
 ;; A list of strings
-{:my-list [:s/list :s/string]}
+{:my-list [:list :string]}
 
 ;; A vector of coordinates
-{:my-vector [:s/vector :coord]
- :coord     [:s/tuple [:s/float :s/float]]}
+{:my-vector [:vector :coord]
+ :coord     [:tuple [:float :float]]}
 
 ;; A map from ints to keywords
-{:my-map [:s/map :s/int :s/keyword]}
+{:my-map [:map :int :keyword]}
 
 ;; A record with a long field and a list of enums
-{:my-record [:s/record {:time  :s/long
-                        :enums [:s/list [:s/enum [:cat :dog :snake]]]}]}
+{:my-record [:record {:time  :long
+                      :enums [:list [:enum [:cat :dog :snake]]]}]}
 
 ;; box2d schemas
-{:coord    [:s/tuple [:s/float :s/float]]
- :fixture  [:s/record {:user-data [:s/record {:color :s/int}]
-                       :coords    [:s/list :coord]}]  
- :body     [:s/record {:user-data [:s/record {:id :s/int}]
-                       :position  :coord
-                       :angle     :s/float
-                       :body-type [:s/enum [:dynamic :static :kinetic]]
-                       :fixtures  [:s/list :fixture]}]}
+{:coord    [:tuple [:float :float]]
+ :fixture  [:record {:user-data [:record {:color :int}]
+                     :coords    [:list :coord]}]  
+ :body     [:record {:user-data [:record {:id :int}]
+                     :position  :coord
+                     :angle     :float
+                     :body-type [:enum [:dynamic :static :kinetic]]
+                     :fixtures  [:list :fixture]}]}
 ```
 
 ## Notes

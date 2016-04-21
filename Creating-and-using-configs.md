@@ -4,7 +4,7 @@
    ```
    (ns foo.bar)
 
-   {:schemas {:baz [:s/vector :s/int]}} ;; This is your config
+   {:schemas {:baz [:vector :int]}} ;; This is your config
    ```
 
    Available keys:
