@@ -1,6 +1,4 @@
-# seria DSL
-
-Here you can read about the built-in types from which you can assemble your own schemas.
+# Composing custom schemas
 
 ## Primitive types
 
