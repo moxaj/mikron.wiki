@@ -1,5 +1,3 @@
-# Benchmarks
-
 Google's [protobuf](https://github.com/google/protobuf) currently runs circles around
 seria (benchmarks to come), but compared to schema-less solutions, seria does pretty well:
 

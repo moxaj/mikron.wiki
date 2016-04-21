@@ -1,5 +1,3 @@
-# Creating and using configs
-
 1. Create a new namespace with two top-level forms: and `ns` form, and a map, which
    will describe your config:
 

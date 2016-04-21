@@ -1,5 +1,3 @@
-# Composing custom schemas
-
 ## Primitive types
 
 #### `:s/byte`
@@ -143,3 +141,5 @@ fields.
                        :body-type [:s/enum [:dynamic :static :kinetic]]
                        :fixtures  [:s/list :fixture]}]}
 ```
+
+## Notes

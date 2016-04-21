@@ -1,5 +1,3 @@
-# Quick-start
-
 A quick overview of the **seria** workflow:
 
 1. define your config
@@ -25,3 +23,6 @@ A quick overview of the **seria** workflow:
      (-> (gen-x) (pack-x buffer) (unpack)))
    ;; allocates a 10Kb buffer, generates an :x, packs it and unpacks it
    ```
+
+For details, please check out [Composing custom schemas](https://github.com/moxaj/seria/wiki/Composing-custom-schemas)
+and [Creating and using configs](https://github.com/moxaj/seria/wiki/Creating-and-using-configs).
