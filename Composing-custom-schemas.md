@@ -1,99 +1,44 @@
 ## Primitive types
 
-#### `:byte`
-8-bit signed integer
-
-#### `:ubyte`
-8-bit unsigned integer
-
-#### `:short`
-16-bit signed integer
-
-#### `:ushort`
-16-bit unsigned integer
-
-#### `:int`
-32-bit signed integer
-
-#### `:uint`
-32-bit unsigned integer
-
-#### `:long`
-64-bit signed integer
-
-#### `:float`
-32-bit floating point
-
-#### `:double`
-64-bit floating point
-
-#### `:varint`
-Variable-length integer
-
-#### `:char`
-16-bit unicode characer
-
-#### `:boolean`
-1-bit boolean
-
-#### `:string`
-**edn** character sequence
-
-#### `:keyword`
-**edn** keyword
-
-#### `:symbol`
-**edn** symbol
-
-#### `:any`
-**edn** value (any combination of **edn** lists, vectors, sets, maps, numbers,)
-  characters, strings, keywords, symbols
+Type | Description
+---|---
+`:byte` | 8-bit signed integer
+`:ubyte` | 8-bit unsigned integer
+`:short` | 16-bit signed integer
+`:ushort` | 16-bit unsigned integer
+`:int` | 32-bit signed integer
+`:uint` | 32-bit unsigned integer
+`:long` | 64-bit signed integer
+`:varint` | variable length integer
+`:float` | 32-bit floating point number
+`:double` | 64-bit floating point number
+`:char` | 16-bit unicode character
+`:boolean` | 1-bit true/false value
+`:string` | string
+`:keyword` | keyword
+`:symbol` | symbol
+`:any` | any **edn** [built-in element](https://github.com/edn-format/edn#built-in-elements)
 
 ## Composite types
 
-The second argument to each composite type (`<options>`) is a map of composite-specific options, and may be omitted. `:x`, `:y` and all `:xi`'s must be valid schemas.
+The second argument to each composite type (denoted by `{}` below) is a map of composite-specific options, and may be omitted. `:x`, `:y` and all `:xi`'s must be valid schemas.
 
-#### `[:list <options> :x]`
-A list where each element is an `:x`.
-
-#### `[:vector <options> :x]`
-A vector where each element is an `:x`.
-
-#### `[:set <options> :x]`
-A set where each element is an `:x`.
-
-Options:
-- `:sorted-by` (see: [sorted-by](#sorted-by))
-
-#### `[:map <options> :x :y]`
-A map where each key is an `:x` and each value is an `:y`.
-
-Options:
-- `:sorted-by` (see: [sorted-by](#sorted-by))
-
-#### `[:tuple <options> [:x1 ... :xn]]`
-A tuple (fixed-length vector) where the first item is an `:x1`, the second is
-an `:x2`, ..., the nth is an `:xn`.
-
-#### `[:record <options> {:k1 :x1, ..., :kn :xn}]`
-A record (map with fixed keys) which has keys `:k1`, `:k2`, ..., `:kn` (all keywords) mapping to values of types `:x1`, `:x2`, ... `:xn`.
-
-Options:
-- `:constructor` (see: [constructor](#constructor))
-- `:extends` (see: [extends](#extends))
+Type | Description | Options
+---|---|---
+`[:list {} :x]` | a list where each element is an `:x` |
+`[:vector {} :x]` | a vector where each element is an `:x` |
+`[:set {} :x]` | a set where each element is an `:x` | [`:sorted-by`](#sorted-by)
+`[:map {} :x :y]` | a map where each key is an `:x` and each value is an `:y` | [`:sorted-by`](#sorted-by)
+`[:tuple {} [:x1 ... :xn]]` | a fixed-length vector with schemas `:x1`, ..., `:xn` |
+`[:record {} {:k1 :x1, ..., :kn :xn}]` | a map with a fixed set of keyword keys mapping to schemas `:x1`, ..., `:xn` | [`:constructor`](#constructor) [`:extends`](#extends)
 
 ## Misc. types
 
-#### `[:optional <options> :x]`
-An `:x` or `nil`.
-
-#### `[:enum <options> [:k1 ... :kn]]`
-An enum of possible values `:k1`, `:k2`, ..., or `:kn` (all keywords).
-
-#### `[:multi <options> f {:k1 :x1, ..., :kn :xn}]`
-A value which may be an `:x1`, `:x2`, ..., or an `:xn`. `f` must be a quoted symbol. At runtime, the function to which the symbol `f` resolves is called with
-the actual value `d`. If the result is `ki`, `d` will be handled as an instance
-of `xi`.
+Type | Description | Options
+---|---|---
+`[:optional {} :x]` | an `:x` or `nil` |
+`[:enum {} [:k1 ... :kn]]` | either `:k1`, ..., or `:kn` (all keywords) |
+`[:multi {} f {:v1 :x1, ..., :vn xn}]` | TODO |
 
 ## Options
 
