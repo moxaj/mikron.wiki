@@ -21,24 +21,30 @@ Type | Description
 
 ## Composite types
 
-The second argument to each composite type (denoted by `{}` below) is a map of composite-specific options, and may be omitted. `:x`, `:y` and all `:xi`'s must be valid schemas.
+The second argument to each composite type (not shown below) is a map of
+composite-specific options, and may be omitted. `:x`, `:y` and all `:xi`'s
+must be valid schemas.
 
 Type | Description | Options
 ---|---|---
-`[:list {} :x]` | a list where each element is an `:x` |
-`[:vector {} :x]` | a vector where each element is an `:x` |
-`[:set {} :x]` | a set where each element is an `:x` | [`:sorted-by`](#sorted-by)
-`[:map {} :x :y]` | a map where each key is an `:x` and each value is an `:y` | [`:sorted-by`](#sorted-by)
-`[:tuple {} [:x1 ... :xn]]` | a fixed-length vector with schemas `:x1`, ..., `:xn` |
-`[:record {} {:k1 :x1, ..., :kn :xn}]` | a map with a fixed set of keyword keys mapping to schemas `:x1`, ..., `:xn` | [`:constructor`](#constructor) [`:extends`](#extends)
+`[:list :x]` | a list where each element is an `:x` |
+`[:vector :x]` | a vector where each element is an `:x` |
+`[:set :x]` | a set where each element is an `:x` | [`:sorted-by`](#sorted-by)
+`[:map :x :y]` | a map where each key is an `:x` and each value is an `:y` | [`:sorted-by`](#sorted-by)
+`[:tuple [:x1 ... :xn]]` | a fixed-length vector with schemas `:x1`, ..., `:xn` |
+`[:record {:k1 :x1, ..., :kn :xn}]` | a map with a fixed set of keyword keys mapping to schemas `:x1`, ..., `:xn` | [`:constructor`](#constructor) [`:extends`](#extends)
 
 ## Misc. types
 
+The second argument to each misc. type (not shown below) is a map of
+composite-specific options, and may be omitted. `:x`, `:y` and all `:xi`'s
+must be valid schemas.
+
 Type | Description | Options
 ---|---|---
-`[:optional {} :x]` | an `:x` or `nil` |
-`[:enum {} [:k1 ... :kn]]` | either `:k1`, ..., or `:kn` (all keywords) |
-`[:multi {} f {:v1 :x1, ..., :vn xn}]` | TODO |
+`[:optional :x]` | an `:x` or `nil` |
+`[:enum [:k1 ... :kn]]` | either `:k1`, ..., or `:kn` (all keywords) |
+`[:multi f {:v1 :x1, ..., :vn xn}]` | TODO |
 
 ## Options
 
