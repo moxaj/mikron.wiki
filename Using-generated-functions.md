@@ -6,7 +6,7 @@ Use `(seria.buffer/allocate n)` to allocate a buffer with the size of `n` bytes.
 
 - packing
 
-   Given a schema `:x`, use `pack-x`. Signatures:
+   Given a schema `:x`, use `(pack-x ...)`. Signature:
 
    - `[value buffer]`: packs a value to a buffer
    - `[value buffer diff-id]`: `TODO`
@@ -36,7 +36,7 @@ Use `(seria.buffer/allocate n)` to allocate a buffer with the size of `n` bytes.
 
 ## random data generation
 
-Given a schema `:x`, use `gen-x`.
+Given a schema `:x`, use `(gen-x)`.
 
 ## linear interpolation
 
