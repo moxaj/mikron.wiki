@@ -26,5 +26,5 @@ A quick overview of the **seria** workflow:
 
 For details, please check out
 [Composing custom schemas](https://github.com/moxaj/seria/wiki/Composing-custom-schemas),
-[Creating and using configs](https://github.com/moxaj/seria/wiki/Creating-and-using-configs) and
+[Creating configs](https://github.com/moxaj/seria/wiki/Creating-configs) and
 [Using generated functions](https://github.com/moxaj/seria/wiki/Using-generated-functions) in particular.

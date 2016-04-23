@@ -28,19 +28,7 @@
 
 3. Run `lein seria qux`
 
-4. Head back to your namespace, and you should see a namespace form, your original config,
-   and a bunch of generated functions. Require these and you're good to go!
-
-   ```
-   (ns some.other.namespace
-     (:require [seria.buffer :refer [allocate]]
-               [foo.bar :refer [pack-baz unpack]]))
-
-   (let [buffer (allocate 10000)
-         baz    [1 2 3 4 5]]
-     (unpack (pack-baz baz buffer)))
-   ;; => {:value [1 2 3 4 5], :schema :baz, :diffed? false, :diff-id 0}
-   ```
+   Now you have all your generated functions ready to use.
 
 ## Notes
 

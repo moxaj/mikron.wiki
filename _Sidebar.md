@@ -4,7 +4,7 @@
 
 [Composing custom schemas](https://github.com/moxaj/seria/wiki/Composing-custom-schemas)
 
-[Creating and using configs](https://github.com/moxaj/seria/wiki/Creating-and-using-configs)
+[Creating configs](https://github.com/moxaj/seria/wiki/Creating-configs)
 
 [Using generated functions](https://github.com/moxaj/seria/wiki/Using-generated-functions)
 
