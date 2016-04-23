@@ -94,3 +94,12 @@ fields.
 ```
 
 ## Notes
+
+- `:varint`'s may be convenient, but they are slightly slower to (un)pack when the
+  values are large
+- prefer smaller schemas - they probably make life easier for the JIT compiler
+- when choosing numeric types, make sure the actual values are in the range of
+  the schema (`[-128,127]` for `:byte` for example)
+- booleans really do take 1 bit of information!
+- use `:any` sparingly. If you use it a lot, **seria** might not be a good fit for
+  your case
