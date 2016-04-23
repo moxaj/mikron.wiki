@@ -24,5 +24,7 @@ A quick overview of the **seria** workflow:
    ;; allocates a 10Kb buffer, generates an :x, packs it and unpacks it
    ```
 
-For details, please check out [Composing custom schemas](https://github.com/moxaj/seria/wiki/Composing-custom-schemas)
-and [Creating and using configs](https://github.com/moxaj/seria/wiki/Creating-and-using-configs).
+For details, please check out
+[Composing custom schemas](https://github.com/moxaj/seria/wiki/Composing-custom-schemas),
+[Creating and using configs](https://github.com/moxaj/seria/wiki/Creating-and-using-configs) and
+[Using generated functions](https://github.com/moxaj/seria/wiki/Using-generated-functions) in particular.

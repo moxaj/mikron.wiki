@@ -25,3 +25,9 @@ Considering a list of 3 to 5 doubles, we get the following results:
 
 Even with such a simple schema, seria performs a roundtrip roughly twice as fast
 as the next contender!
+
+## Notes
+
+You can find all relevant code in the `seria.benchmark` namespace (located at
+`src/clj/seria/benchmark.clj`). If you feel I'm misusing any of the serialization
+libraries, please tell!
