@@ -6,4 +6,6 @@
 
 [Creating and using configs](https://github.com/moxaj/seria/wiki/Creating-and-using-configs)
 
+[Using generated functions](https://github.com/moxaj/seria/wiki/Using-genearated-functions)
+
 [Benchmarks](https://github.com/moxaj/seria/wiki/Benchmarks)
