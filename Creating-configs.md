@@ -36,3 +36,5 @@
   config - but re-generate everything else, so it's best not to modify anything else
 - use quoted and namespace qualified symbols in your config: like `'apple/orange`; `require`'s
   will be automatically handled
+- in *extremely* rare cases, the names of the generated functions might clash -
+  would it happen, please rename the affected schemas
