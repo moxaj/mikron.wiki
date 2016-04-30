@@ -28,6 +28,8 @@ Using **seria** is rather straightforward:
 (ns foo.bar
   (:require [seria.core :refer [defprocessors]]))
 
+                  ;; or :refer-macros [defprocessors] in cljs
+
 ;; define your processors
 (defprocessors [pack unpack]
   {:schemas {:foo [:list :int]}})
