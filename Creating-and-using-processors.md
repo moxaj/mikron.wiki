@@ -13,7 +13,8 @@ argument of `defprocessors`).
 
 ## Packing
 
-Use `(pack <schema> <value>)`. Converts the given value to the platform-specific
+Use `(pack <schema> <value> [<meta-schema> <meta-value>])`.
+Converts the given value with the optional meta-value to the platform-specific
 native format (`byte[]` for Clojure, `ArrayBuffer` for ClojureScript).
 
 ## Unpacking
@@ -23,6 +24,8 @@ either `:seria/invalid` if the message is malformed, or a map with keys:
 - `:value`: the unpacked value
 - `:schema`: the schema of the unpacked value
 - `:diffed?`: true if the unpacked value is diffed
+- `:meta-schema`: the schema of the unpacked meta-value (if it was provided)
+- `:meta-value`: the unpacked meta-value (if it was provided)
 
 ## Diffing
 
