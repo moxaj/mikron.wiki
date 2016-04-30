@@ -1,11 +1,7 @@
 [Home](https://github.com/moxaj/seria/wiki)
 
-[Quick start](https://github.com/moxaj/seria/wiki/Quick-start)
+[Creating schemas](https://github.com/moxaj/seria/wiki/Creating-schemas)
 
-[Composing custom schemas](https://github.com/moxaj/seria/wiki/Composing-custom-schemas)
-
-[Creating configs](https://github.com/moxaj/seria/wiki/Creating-configs)
-
-[Using generated functions](https://github.com/moxaj/seria/wiki/Using-generated-functions)
+[Creating and using processors](https://github.com/moxaj/seria/wiki/Creating-and-using-processors)
 
 [Benchmarks](https://github.com/moxaj/seria/wiki/Benchmarks)

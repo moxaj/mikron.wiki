@@ -54,12 +54,11 @@ Sorting option for maps and sets. Possible values:
 
 - `nil`: no sorting
 - `:default`: default sorting
-- any quoted symbol `f`: sorting by the function to which `f` resolves
-  (`'clojure.core/<` would mean default sorting)
+- any function `f`: sorting by `f`
 
 #### constructor
 
-A quoted symbol which resolves to a `map->X` type record constructor.
+A `map->X` type record constructor.
 
 #### extends
 
