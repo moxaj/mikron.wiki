@@ -1,9 +1,5 @@
-Google's [protobuf](https://github.com/google/protobuf) currently runs circles around
-seria (benchmarks to come), but compared to schema-less solutions, seria does pretty well:
+Stress data schema were `:snapshots`:
 
-![benchmarks](https://raw.githubusercontent.com/moxaj/seria/master/benchmarks.png)
-
-Stress data were `:snapshots`:
 ```
 {:body     [:record {:user-data [:record {:id :int}]
                      :position  :coord
@@ -16,18 +12,21 @@ Stress data were `:snapshots`:
  :snapshot [:record {:time   :long
                      :bodies [:list :body]}]}
 ```
-This of course heavily favors seria (which for example does not serialize the
-keys of the records).
 
-Considering a list of 3 to 5 doubles, we get the following results:
+Benchmark results (percentage based, slowest/largest is 100%):
+![benchmarks](https://raw.githubusercontent.com/moxaj/seria/master/benchmarks.png)
 
-![benchmarks](https://raw.githubusercontent.com/moxaj/seria/master/benchmarks2.png)
-
-Even with such a simple schema, seria performs a roundtrip roughly twice as fast
-as the next contender!
+**seria** is roughly **4** times faster and produces slightly more compact binary frames
+than the next contender.
 
 ## Notes
 
-You can find all relevant code in the `seria.benchmark` namespace (located at
-`src/clj/seria/benchmark.clj`). If you feel I'm misusing any of the serialization
-libraries, please tell!
+- keep in mind that all serialization libraries have different pros and cons, so even
+  though one's score above might not seem impressive, it may be that:
+  - it's not fit for my case (mostly because it is schema-less)
+  - I donn't use it to its full potential)
+- Google's [protobuf](https://github.com/google/protobuf) currently runs circles around
+  seria (benchmarks to come)
+- you can find all relevant code in the `seria.benchmark` namespace (located at
+  `src/clj/seria/benchmark.clj`). If you feel I'm misusing any of the libraries,
+  please reach out to me, file an issue, or submit a PR!
