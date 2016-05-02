@@ -25,9 +25,10 @@ than the next contender.
 - keep in mind that all serialization libraries have different pros and cons, so even
   though one's score above might not seem impressive, it may be that:
   - it's not fit for my case (mostly because it is schema-less)
-  - I donn't use it to its full potential)
+  - I don't use it to its full potential
 - Google's [protobuf](https://github.com/google/protobuf) currently runs circles around
   seria (benchmarks to come)
 - you can find all relevant code in the `seria.benchmark` namespace (located at
   `src/clj/seria/benchmark.clj`). If you feel I'm misusing any of the libraries,
   please reach out to me, file an issue, or submit a PR!
+- diagram courtesy of [proto-repl-charts](https://atom.io/packages/proto-repl-charts)
