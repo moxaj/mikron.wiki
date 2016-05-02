@@ -14,6 +14,7 @@ Stress data schema were `:snapshots`:
 ```
 
 Benchmark results (percentage based, slowest/largest is 100%):
+
 ![benchmarks](https://raw.githubusercontent.com/moxaj/seria/master/benchmarks.png)
 
 **seria** is roughly **4** times faster and produces slightly more compact binary frames
