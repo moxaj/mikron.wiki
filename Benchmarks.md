@@ -31,4 +31,5 @@ than the next contender.
 - you can find all relevant code in the `seria.benchmark` namespace (located at
   `src/clj/seria/benchmark.clj`). If you feel I'm misusing any of the libraries,
   please reach out to me, file an issue, or submit a PR!
+- benchmarks done by [criterium](https://github.com/hugoduncan/criterium)
 - diagram courtesy of [proto-repl-charts](https://atom.io/packages/proto-repl-charts)
