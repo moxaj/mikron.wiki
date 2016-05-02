@@ -1,7 +1,7 @@
 ## Creating the processors
 
 ```
-(defprocessors [pack unpack] ;; possible processors: pack, unpack, diff, undiff, gen, interp
+(defprocessors [pack unpack] ;; available processors: pack, unpack, diff, undiff, gen, interp, validate
   {:schemas {}               ;; define all your schemas
    :eq-ops  {}               ;; define your custom equality operators
    :diff    {}               ;; specify which fields to diff
@@ -20,7 +20,7 @@ native format (`byte[]` for Clojure, `ArrayBuffer` for ClojureScript).
 ## Unpacking
 
 Use `(unpack <raw>)`, where `<raw>` is in the platform-specific native format. Returns
-either `:seria/invalid` if the message is malformed, or a map with keys:
+either `:seria/invalid` if the message is malformed. Otherwise, returns a map with keys:
 - `:value`: the unpacked value
 - `:schema`: the schema of the unpacked value
 - `:diffed?`: true if the unpacked value is diffed
@@ -48,3 +48,8 @@ Use `(interp <schema> <value-1> <value-2> <time-1> <time-2> <time>)`, where
 - `<value-2>` is the state of the identity at `<time-2>`
 - the return value will be the state of the identity at `<time>`, calculated
   by linear interpolation
+
+## Validation
+
+Use `(validate <schema> <value>)`. Throws an assertion error if `<value>` does
+not conform to `<schema>`. Otherwise, returns `<value>`.
