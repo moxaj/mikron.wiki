@@ -15,9 +15,9 @@ Stress data schema were `:snapshots`:
 
 Benchmark results (percentage based, slowest/largest is 100%):
 
-![benchmarks](https://raw.githubusercontent.com/moxaj/seria/master/benchmarks.png)
+![benchmarks](https://raw.githubusercontent.com/moxaj/mikron/master/benchmarks.png)
 
-**seria** is roughly **4** times faster and produces slightly more compact binary frames
+**mikron** is roughly **4** times faster and produces slightly more compact binary frames
 than the next contender.
 
 ## Notes
@@ -27,9 +27,9 @@ than the next contender.
   - it's not fit for my case (mostly because it is schema-less)
   - I don't use it to its full potential
 - Google's [protobuf](https://github.com/google/protobuf) currently runs circles around
-  seria (benchmarks to come)
-- you can find all relevant code in the `seria.benchmark` namespace (located at
-  `src/clj/seria/benchmark.clj`). If you feel I'm misusing any of the libraries,
+  mikron (benchmarks to come)
+- you can find all relevant code in the `mikron.benchmark` namespace (located at
+  `src/clj/mikron/benchmark.clj`). If you feel I'm misusing any of the libraries,
   please reach out to me, file an issue, or submit a PR!
 - benchmarks done by [criterium](https://github.com/hugoduncan/criterium)
 - diagram courtesy of [proto-repl-charts](https://atom.io/packages/proto-repl-charts)

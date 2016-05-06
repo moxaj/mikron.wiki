@@ -100,5 +100,5 @@ fields.
 - when choosing numeric types, make sure the actual values are in the range of
   the schema (`[-128,127]` for `:byte` for example)
 - booleans really do take 1 bit of information!
-- use `:any` sparingly. If you use it a lot, **seria** might not be a good fit for
+- use `:any` sparingly. If you use it a lot, **mikron** might not be a good fit for
   your case

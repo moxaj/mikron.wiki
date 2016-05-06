@@ -1,6 +1,6 @@
-# Welcome to the seria wiki!
+# Welcome to the mikron wiki!
 
-**seria** is a schema-based serialization library for Clojure(Script).
+**mikron** is a schema-based serialization library for Clojure(Script).
 
 ## Features:
 - Efficient (de)serialization of edn values
@@ -16,17 +16,17 @@
 - Schema evolution (forward / backward compability)
 
 ## Latest version
-`[moxaj/seria "0.2.1"]`
+`[moxaj/mikron "0.2.1"]`
 
 ## Installation
-Simply add `[moxaj/seria "x.x.x"]` to your `:dependencies`.
+Simply add `[moxaj/mikron "x.x.x"]` to your `:dependencies`.
 
 ## Quick start
 
-Using **seria** is rather straightforward:
+Using **mikron** is rather straightforward:
 ```
 (ns foo.bar
-  (:require [seria.core :refer [defprocessors]]))
+  (:require [mikron.core :refer [defprocessors]]))
 
                   ;; or :refer-macros [defprocessors] in cljs
 
@@ -40,11 +40,11 @@ Using **seria** is rather straightforward:
 ```
 
 For details, please check out
-[Creating schemas](https://github.com/moxaj/seria/wiki/Creating-schemas) and
-[Creating and using processors](https://github.com/moxaj/seria/wiki/Creating-and-using-processors)
+[Creating schemas](https://github.com/moxaj/mikron/wiki/Creating-schemas) and
+[Creating and using processors](https://github.com/moxaj/mikron/wiki/Creating-and-using-processors)
 in particular.
 
-Also, take a look at the [Demo project](https://github.com/moxaj/seria-demo).
+Also, take a look at the [Demo project](https://github.com/moxaj/mikron-demo).
 
 ## License
 

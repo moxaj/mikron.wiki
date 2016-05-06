@@ -20,7 +20,7 @@ native format (`byte[]` for Clojure, `ArrayBuffer` for ClojureScript).
 ## Unpacking
 
 Use `(unpack <raw>)`, where `<raw>` is in the platform-specific native format. Returns
-either `:seria/invalid` if the message is malformed. Otherwise, returns a map with keys:
+either `:mikron/invalid` if the message is malformed. Otherwise, returns a map with keys:
 - `:value`: the unpacked value
 - `:schema`: the schema of the unpacked value
 - `:diffed?`: true if the unpacked value is diffed
