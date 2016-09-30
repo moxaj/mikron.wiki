@@ -1,7 +1,7 @@
 [Home](https://github.com/moxaj/mikron/wiki)
 
-[Creating schemas](https://github.com/moxaj/mikron/wiki/Creating-schemas)
+[Defining schemas](https://github.com/moxaj/mikron/wiki/Defining-schemas)
 
-[Creating and using processors](https://github.com/moxaj/mikron/wiki/Creating-and-using-processors)
+[Defining and using processors](https://github.com/moxaj/mikron/wiki/Defining-and-using-processors)
 
 [Benchmarks](https://github.com/moxaj/mikron/wiki/Benchmarks)
