@@ -1,8 +1,8 @@
 [Home](https://github.com/moxaj/mikron/wiki)
 
-[Defining schemas](https://github.com/moxaj/mikron/wiki/Defining-schemas)
+[Schema DSL](https://github.com/moxaj/mikron/wiki/Schema-DSL)
 
-[Defining and using processors](https://github.com/moxaj/mikron/wiki/Defining-and-using-processors)
+[Processors](https://github.com/moxaj/mikron/wiki/Processors)
 
 [Frame specification](https://github.com/moxaj/mikron/wiki/Frame-specification)
 

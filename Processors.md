@@ -11,7 +11,7 @@ The main entry point to **mikron** is `mikron.core/defprocessors`. Syntax:
 
 where the parameters are:
 
-- `<schemas>`: a map from schema names to schema definitions (see [Defining schemas](https://github.com/moxaj/mikron/wiki/Defining-schemas))
+- `<schemas>`: a map from schema names to schema definitions (see [Defining schemas](https://github.com/moxaj/mikron/wiki/Schema-DSL))
 - `<diff>`: a map from schema names to routes to be used while diffing
 - `<interp>`: a map from schema names to routes to be used while interpolating
 
