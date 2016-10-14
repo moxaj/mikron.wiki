@@ -1,48 +1,44 @@
-The main entry point to **mikron** is `mikron.core/defprocessors`. Syntax:
+All public functions reside in the `mikron.core` namespace.
 
-```
-(defprocessors
-  {:schemas <schemas>
-   :diff    <diff>
-   :interp  <interp>})
-```
+--------------------------------------------------------------------------------
 
-where the parameters are:
+`(defprocessors [opts])`
 
-- `<schemas>`: a map from schema names to schema definitions (see [Schema DSL](https://github.com/moxaj/mikron/wiki/Schema-DSL))
-- `<diff>`: a map from schema names to routes to be used while diffing
-- `<interp>`: a map from schema names to routes to be used while interpolating
+Generates and registers processors (packer, unpacker, generator, etc. functions) for your schemas. `opts` is a map with keys:
 
-All schema names must be namespace qualified keywords.
+- `:schemas`: a map from schema names (namespace qualified keywords) to schema definitions (see [Schema DSL](https://github.com/moxaj/mikron/wiki/Schema-DSL))
 
-# Packing and unpacking
+--------------------------------------------------------------------------------
 
-Use `(mikron.core/pack <schema> <value>)` to serialize `<value>`.
+`(allocate-buffer [size])`
 
-Use `(mikron.core/unpack <binary>)` to deserialize `<binary>`. Returns `:mikron/invalid` if the message is malformed. Otherwise, returns a map with keys:
+Allocates and returns a new buffer with the given size in bytes.
 
+--------------------------------------------------------------------------------
+
+`(pack [schema value])` `(pack [schema value opts])`
+
+Packs`value` as an instance of `schema`. `opts` is a map with keys:
+
+- `:buffer`: the buffer to use, defaults to a 10Kb global buffer (not thread safe!)
+
+--------------------------------------------------------------------------------
+
+`(unpack [binary])`
+
+Unpack a packed value. Returns `:mikron/invalid` if the message is malformed, otherwise a map with keys:
+
+- `:schema`: the schema of the value
 - `:value`: the unpacked value
-- `:schema`: the schema of the unpacked value
-- `:diffed?`: true if the unpacked value is diffed
 
-# Diffing and undiffing
+--------------------------------------------------------------------------------
 
-Use `(mikron.core/diff <schema> <old-value> <new-value>)` to calculate the difference between `<old-value>` and `<new-value>`.
+`(gen [schema])`
 
-Use `(mikron.core/undiff schema <old-value> <diffed-value>)` to reconstruct `<new-value>` from `<old-value>` and the difference, `<diffed-value>`.
+Generates a random value which conforms to `schema`.
 
-# Random data generation
+--------------------------------------------------------------------------------
 
-Use `(mikron.core/gen <schema>)` to generate a random value which conforms to `<schema>`.
+`(valid? [schema value])`
 
-# Linear interpolation
-
-Use `(mikron.core/interp <schema> <value-1> <value-2> <time-1> <time-2> <time>)`, where
-
-- `<value-1>` is the state of some identity at `<time-1>`
-- `<value-2>` is the state of the identity at `<time-2>`
-- the return value will be the state of the identity at `<time>`, calculated by linear interpolation
-
-# Validation
-
-Use `(mikron.core/valid? <schema> <value>)`. Returns true if `<value>` conforms to `<schema>`, false otherwise.
+Returns true if `value` conforms to `schema`.
