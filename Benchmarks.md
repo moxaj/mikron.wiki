@@ -8,11 +8,10 @@ The performance of **mikron** on the JVM was compared to a multitude of other se
 - [gloss](https://github.com/ztellman/gloss)
 - [octet](https://github.com/funcool/octet)
 - [abracad](https://github.com/damballa/abracad) (avro wrapper)
-- [clj-kryo](https://github.com/runa-labs/clj-kryo) (kryo wrapper)
 
-# Stress data
+# Data
 
-Two schemas were chosen for the benchmarks (see `:doubles` and `:snapshot` below). The former is a more or less equal playground for each serialization method - with such a simple schema, knowing it beforehand doesn't give you much of an advantage. The latter is a lot more complex and showcases where **mikron** really shines.
+Two schemas were chosen for the benchmarks (see `:doubles` and `:snapshot` below). The former provides a more or less equal playground to each serialization method, while the latter is a lot more complex and showcases where **mikron** really shines.
 
 ```
 {:doubles  [:list :double]

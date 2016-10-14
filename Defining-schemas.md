@@ -27,13 +27,13 @@ Type       | Description
 The second argument to each complex type (not shown below) is a map of schema-specific options, and may be omitted. `:x`, `:y` and all `:xi`'s must be valid schemas.
 
 Type                       | Description                                                           | Options
--------------------------- | --------------------------------------------------------------------- | ------------------------------
+-------------------------- | --------------------------------------------------------------------- | --------------------------
 `[:list :x]`               | a list where each element is an `:x`                                  |
 `[:vector :x]`             | a vector where each element is an `:x`                                |
 `[:set :x]`                | a set where each element is an `:x`                                   | [`:sorted-by`](#sorted-by)
 `[:map :x :y]`             | a map where each key is an `:x` and each value is an `:y`             | [`:sorted-by`](#sorted-by)
 `[:tuple [:x1 ...]]`       | a fixed-length vector with schemas `:x1` ...                          |
-`[:record {:k1 :x1 ...}]`  | a map with a fixed set of keyword keys mapping to schemas `:x1` ...   | [`:constructor`](#constructor)
+`[:record {:k1 :x1 ...}]`  | a map with a fixed set of keyword keys mapping to schemas `:x1` ...   | [`:type`](#type)
 `[:optional :x]`           | an `:x` or `nil`                                                      |
 `[:enum [:k1 ...]]`        | a keyword that is one of `:k1` ...                                    |
 `[:multi f {:v1 :x1 ...}]` | a union type where `x` is serialized as `:xi` if `(f x)` returns `vi` |
@@ -48,9 +48,15 @@ Value      | Description
 `:default` | default sorting
 `f`        | sorting by `f`
 
-## constructor
+## type
 
-A `map->X` type record constructor. If provided, unpacked records will be converted to `X` instead of regular maps.
+A vector of symbols where the first one is the name of type (defined by `deftype` or `defrecord`) and the rest are the names of its members, in the order they were defined. Example:
+
+```
+(defrecord Foo [a b c]) ;; => [Foo a b c]
+```
+
+**Note**: If you provide `:type` information for a `:record`, the generated code will **NOT** accept regular maps.
 
 # Examples
 
