@@ -1,5 +1,3 @@
-# Defining processors
-
 The main entry point to **mikron** is `mikron.core/defprocessors`. Syntax:
 
 ```
