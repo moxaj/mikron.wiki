@@ -39,7 +39,7 @@ TODO diagrams go here
   - it's not fit for my case (mostly because it is schema-less)
   - I don't use it to its full potential
 
-- you can find all relevant code in the `mikron.benchmark` namespace
+- you can find all relevant code in the `mikron.benchmark.core` namespace
 
 - benchmarks done by [criterium](https://github.com/hugoduncan/criterium)
 
