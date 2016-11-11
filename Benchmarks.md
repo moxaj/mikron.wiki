@@ -1,17 +1,18 @@
 # Serialization methods
 
-method         | binary? | schema? | clj | cljs | notes                                                  | link
--------------- | ------- | ------- | --- | ---- | ------------------------------------------------------ | ----------------------------------------------
-java           | ✔       |         | ✔   |      | standard java serialization                            |
-edn            |         |         | ✔   | ✔    | `pr-str` + `read-string`                               | [:link:](https://github.com/clojure/tools.reader)
-cheshire/json  |         |         | ✔   |      |                                                        | [:link:](https://github.com/dakrone/cheshire)
-cheshire/smile | ✔       |         | ✔   |      |                                                        | [:link:](https://github.com/dakrone/cheshire)
-nippy          | ✔       |         | ✔   |      |                                                        | [:link:](https://github.com/ptaoussanis/nippy)
-transit        |         |         | ✔   | ✔    |                                                        | [:link:](https://github.com/cognitect/transit-clj)
-gloss          | ✔       | ✔       | ✔   |      |                                                        | [:link:](https://github.com/ztellman/gloss)
-octet          | ✔       | ✔       | ✔   | ✔    |                                                        | [:link:](https://github.com/funcool/octet)
-abracad        | ✔       | ✔       | ✔   |      | wrapper around [Apache Avro](https://avro.apache.org/) | [:link:](https://github.com/damballa/abracad)
-mikron         | ✔       | ✔       | ✔   | ✔    |                                                        | [:link:](https://github.com/moxaj/mikron)
+method                                                | binary? | schema? | clj | cljs | notes
+----------------------------------------------------- | ------- | ------- | --- | ---- | ------------------------------------------------------
+java                                                  | ✔       |         | ✔   |      | standard java serialization
+[edn](https://github.com/clojure/tools.reader)        |         |         | ✔   | ✔    | `pr-str` + `read-string`
+[cheshire/json](https://github.com/dakrone/cheshire)  |         |         | ✔   |      |
+[cheshire/smile](https://github.com/dakrone/cheshire) | ✔       |         | ✔   |      |
+[nippy](https://github.com/ptaoussanis/nippy)         | ✔       |         | ✔   |      |
+[transit](https://github.com/cognitect/transit-clj)   |         |         | ✔   | ✔    |
+[gloss](https://github.com/ztellman/gloss)            | ✔       | ✔       | ✔   |      |
+[octet](https://github.com/funcool/octet)             | ✔       | ✔       | ✔   | ✔    |
+[abracad](https://github.com/damballa/abracad)        | ✔       | ✔       | ✔   |      | wrapper around [Apache Avro](https://avro.apache.org/)
+[mikron](https://github.com/moxaj/mikron)             | ✔       | ✔       | ✔   | ✔    |
+[protobuf](https://github.com/google/protobuf)        | ✔       | ✔       | ✔   |      |
 
 # Schemas and data
 
