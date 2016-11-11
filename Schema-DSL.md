@@ -39,7 +39,7 @@ Type&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs
 `[:record {:k1 x1 ..}]` | a map with a fixed set of keyword keys mapping to schemas `x1` ..                                    | [`type`](#type)
 `[:optional x]`         | an `x` or `nil`                                                                                      |
 `[:enum [:k1 ..]]`      | a keyword that is one of `:k1` ..                                                                    |
-`[:multi f {v1 x1 ..}]` | a union type where `x` is serialized as `xi` if `(f x)` returns `vi`                                 |
+`[:multi f {v1 x1 ..}]` | a union type where the value `u` is serialized as `xi` if `(f u)` returns `vi`                       |
 `[:wrapped f g x]`      | a 'boxed' type where `f` is the unboxing function, `g` is the boxing function, `x` is the inner type |
 
 # Options
