@@ -4,43 +4,43 @@ As a general rule, **mikron** is _strict_ when accepting values, less so when pr
 
 # Simple types
 
-Type | Description
---- | ---
-`:byte` | 8-bit signed integer
-`:ubyte` | 8-bit unsigned integer
-`:short` | 16-bit signed integer
-`:ushort` | 16-bit unsigned integer
-`:int` | 32-bit signed integer
-`:uint` | 32-bit unsigned integer
-`:long` | 64-bit signed integer
-`:varint` | variable length integer
-`:float` | 32-bit floating point number
-`:double` | 64-bit floating point number
-`:char` | unicode character encoded as an `:int`
+Type       | Description
+---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------
+`:byte`    | 8-bit signed integer
+`:ubyte`   | 8-bit unsigned integer
+`:short`   | 16-bit signed integer
+`:ushort`  | 16-bit unsigned integer
+`:int`     | 32-bit signed integer
+`:uint`    | 32-bit unsigned integer
+`:long`    | 64-bit signed integer
+`:varint`  | variable length integer
+`:float`   | 32-bit floating point number
+`:double`  | 64-bit floating point number
+`:char`    | unicode character encoded as an `:int`
 `:boolean` | boolean
-`:string` | string
+`:string`  | string
 `:keyword` | **edn** keyword
-`:symbol` | **edn** symbol
-`:any` | any **edn** [built-in element](https://github.com/edn-format/edn#built-in-elements)
-`:nil` | the literal `nil`
-`:binary` | binary value (an instance of `byte[]` or [`js/ArrayBuffer`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer))
+`:symbol`  | **edn** symbol
+`:any`     | any **edn** [built-in element](https://github.com/edn-format/edn#built-in-elements)
+`:nil`     | the literal `nil`
+`:binary`  | binary value (an instance of `byte[]` or [`js/ArrayBuffer`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer))
 
 # Complex types
 
 The second argument to each complex type (not shown below) is a map of schema-specific options, and may be omitted. `x`, `y` and all `xi`'s must be valid schemas.
 
-Type | Description | Options
---- | --- | ---
-<nobr>`[:list x]`</nobr> | a list where each element is an `x` |
-<nobr>`[:vector x]`</nobr> | a vector where each element is an `x` |
-<nobr>`[:set x]`</nobr>              | a set where each element is an `x` | <nobr>[`sorted-by`](#sorted-by)</nobr>
-<nobr>`[:map x y]`</nobr>            | a map where each key is an `x` and each value is an `y` | <nobr>[`sorted-by`](#sorted-by)</nobr>
-<nobr>`[:tuple [x1 ..]]`</nobr>      | a fixed-length vector with schemas `x1` ..  |
-<nobr>`[:record {:k1 x1 ..}]`</nobr> | a map with a fixed set of keyword keys mapping to schemas `x1` .. | <nobr>[`type`](#type)</nobr>
-<nobr>`[:optional x]`</nobr>         | an `x` or `nil` |
-<nobr>`[:enum [:k1 ..]]`</nobr>      | a keyword that is one of `:k1` .. |
-<nobr>`[:multi f {v1 x1 ..}]`</nobr> | a union type where `x` is serialized as `xi` if `(f x)` returns `vi` |
-<nobr>`[:wrapped f g x]`</nobr>      | a 'boxed' type where `f` is the unboxing function, `g` is the boxing function, `x` is the inner type |
+Type&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;                    | Description                                                                                          | Options&nbsp;&nbsp;&nbsp;&nbsp;
+----------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------
+`[:list x]`             | a list where each element is an `x`                                                                  |
+`[:vector x]`           | a vector where each element is an `x`                                                                |
+`[:set x]`              | a set where each element is an `x`                                                                   | [`sorted-by`](#sorted-by)
+`[:map x y]`            | a map where each key is an `x` and each value is an `y`                                              | [`sorted-by`](#sorted-by)
+`[:tuple [x1 ..]]`      | a fixed-length vector with schemas `x1` ..                                                           |
+`[:record {:k1 x1 ..}]` | a map with a fixed set of keyword keys mapping to schemas `x1` ..                                    | [`type`](#type)
+`[:optional x]`         | an `x` or `nil`                                                                                      |
+`[:enum [:k1 ..]]`      | a keyword that is one of `:k1` ..                                                                    |
+`[:multi f {v1 x1 ..}]` | a union type where `x` is serialized as `xi` if `(f x)` returns `vi`                                 |
+`[:wrapped f g x]`      | a 'boxed' type where `f` is the unboxing function, `g` is the boxing function, `x` is the inner type |
 
 # Options
 
@@ -52,13 +52,9 @@ A function by which to sort.
 
 A vector of symbols where the first one is the name of type (defined by `deftype` or `defrecord`) and the rest are the names of its members, in the order they were defined. Example:
 
-```
-(defrecord Foo [a b c]) ;; => [Foo a b c]
-```
-
 # Examples
 
-```
+```clojure
 (defschema coord [:tuple [:float :float]])
 
 (defschema polygon [:record {:coords [:vector coord])]}
