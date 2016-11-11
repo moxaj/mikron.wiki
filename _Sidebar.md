@@ -5,5 +5,3 @@
 [API](https://github.com/moxaj/mikron/wiki/API)
 
 [Benchmarks](https://github.com/moxaj/mikron/wiki/Benchmarks)
-
-[Tests](https://github.com/moxaj/mikron/wiki/Tests)
