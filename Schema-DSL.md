@@ -1,7 +1,11 @@
+This page describes the building blocks from which you can assemble your schemas.
+
+As a general rule, **mikron** is _strict_ when accepting values, less so when producing values. This means that a `:vector` will **NOT** accept lists, a `:record` with a `type` provided will **NOT** accept regular maps, etc.
+
 # Simple types
 
 Type       | Description
----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------
 `:byte`    | 8-bit signed integer
 `:ubyte`   | 8-bit unsigned integer
 `:short`   | 16-bit signed integer
@@ -12,32 +16,31 @@ Type       | Description
 `:varint`  | variable length integer
 `:float`   | 32-bit floating point number
 `:double`  | 64-bit floating point number
-`:char`    | 16-bit unicode character
+`:char`    | unicode character encoded as an `:int`
 `:boolean` | boolean
 `:string`  | string
 `:keyword` | **edn** keyword
 `:symbol`  | **edn** symbol
 `:any`     | any **edn** [built-in element](https://github.com/edn-format/edn#built-in-elements)
 `:nil`     | the literal `nil`
-`:binary`  | binary data (an instance of `byte[]` or [`js/ArrayBuffer`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer))
-`:date`    | date (an instance of [`java.util.Date`](https://docs.oracle.com/javase/8/docs/api/java/util/Date.html) or [`js/Date`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Date))
+`:binary`  | binary value (an instance of `byte[]` or [`js/ArrayBuffer`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer))
 
 # Complex types
 
 The second argument to each complex type (not shown below) is a map of schema-specific options, and may be omitted. `x`, `y` and all `xi`'s must be valid schemas.
 
-Type                      | Description                                                                                          | Options
-------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------
-`[:list x]`               | a list where each element is an `x`                                                                  |
-`[:vector x]`             | a vector where each element is an `x`                                                                |
-`[:set x]`                | a set where each element is an `x`                                                                   | [`:sorted-by`](#sorted-by)
-`[:map x y]`              | a map where each key is an `x` and each value is an `y`                                              | [`:sorted-by`](#sorted-by)
-`[:tuple [x1 ...]]`       | a fixed-length vector with schemas `x1` ...                                                          |
-`[:record {:k1 x1 ...}]`  | a map with a fixed set of keyword keys mapping to schemas `x1` ...                                   | [`:type`](#type)
-`[:optional x]`           | an `x` or `nil`                                                                                      |
-`[:enum [:k1 ...]]`       | a keyword that is one of `:k1` ...                                                                   |
-`[:multi f {:v1 x1 ...}]` | a union type where `x` is serialized as `xi` if `(f x)` returns `vi`                                 |
-`[:wrapped :f :g x]`      | a 'boxed' type where `f` is the unboxing function, `g` is the boxing function, `x` is the inner type |
+Type                     | Description                                                                                          | Options
+------------------------ | ---------------------------------------------------------------------------------------------------- | -------------------------
+`[:list x]`              | a list where each element is an `x`                                                                  |
+`[:vector x]`            | a vector where each element is an `x`                                                                |
+`[:set x]`               | a set where each element is an `x`                                                                   | [`sorted-by`](#sorted-by)
+`[:map x y]`             | a map where each key is an `x` and each value is an `y`                                              | [`sorted-by`](#sorted-by)
+`[:tuple [x1 ...]]`      | a fixed-length vector with schemas `x1` ...                                                          |
+`[:record {:k1 x1 ...}]` | a map with a fixed set of keyword keys mapping to schemas `x1` ...                                   | [`type`](#type)
+`[:optional x]`          | an `x` or `nil`                                                                                      |
+`[:enum [:k1 ...]]`      | a keyword that is one of `:k1` ...                                                                   |
+`[:multi f {v1 x1 ...}]` | a union type where `x` is serialized as `xi` if `(f x)` returns `vi`                                 |
+`[:wrapped f g x]`       | a 'boxed' type where `f` is the unboxing function, `g` is the boxing function, `x` is the inner type |
 
 # Options
 
@@ -53,34 +56,23 @@ A vector of symbols where the first one is the name of type (defined by `deftype
 (defrecord Foo [a b c]) ;; => [Foo a b c]
 ```
 
-**Note**: If you provide `:type` information for a `:record`, the generated code will **NOT** accept regular maps.
-
 # Examples
 
 ```
-;; A list of strings
-{:my-list [:list :string]}
+(defschema coord [:tuple [:float :float]])
 
-;; A vector of coordinates
-{:my-vector [:vector :coord]
- :coord     [:tuple [:float :float]]}
+(defschema polygon [:record {:coords [:vector coord])]}
 
-;; A map from ints to keywords
-{:my-map [:map :int :keyword]}
+(defschema circle [:record {:center coord, :radius :float}])
 
-;; A record with a long field and a list of enums
-{:my-record [:record {:time  :long
-                      :enums [:list [:enum [:cat :dog :snake]]]}]}
+(defschema shape [:multi #(some? (:center %)) {true circle, false polygon}])
 
-;; box2d schemas
-{:coord    [:tuple [:float :float]]
- :fixture  [:record {:user-data [:record {:color :int}]
-                     :coords    [:list :coord]}]  
- :body     [:record {:user-data [:record {:id :int}]
-                     :position  :coord
-                     :angle     :float
-                     :body-type [:enum [:dynamic :static :kinetic]]
-                     :fixtures  [:list :fixture]}]}
+(defschema date [:wrapped #(.getTime ^Date %) #(Date. %) :long])
+
+(defrecord Person [name age quote])
+
+(defschema person [:record {:type [Person name age quote]
+                           {:name :string, :age :ubyte, :quote :string}}])
 ```
 
 # Notes
