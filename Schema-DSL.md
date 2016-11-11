@@ -5,7 +5,7 @@ As a general rule, **mikron** is _strict_ when accepting values, less so when pr
 # Simple types
 
 Type | Description
-- | -
+--- | ---
 `:byte` | 8-bit signed integer
 `:ubyte` | 8-bit unsigned integer
 `:short` | 16-bit signed integer
@@ -30,7 +30,7 @@ Type | Description
 The second argument to each complex type (not shown below) is a map of schema-specific options, and may be omitted. `x`, `y` and all `xi`'s must be valid schemas.
 
 Type | Description | Options
-- | - | -
+--- | --- | ---
 <nobr>`[:list x]`</nobr> | a list where each element is an `x` |
 <nobr>`[:vector x]`</nobr> | a vector where each element is an `x` |
 <nobr>`[:set x]`</nobr>              | a set where each element is an `x` | <nobr>[`sorted-by`](#sorted-by)</nobr>
