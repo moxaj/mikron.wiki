@@ -50,7 +50,7 @@ A function by which to sort.
 
 ## type
 
-A vector of symbols where the first one is the name of type (defined by `deftype` or `defrecord`) and the rest are the names of its members, in the order they were defined. Example:
+A vector of symbols where the first one is the name of type (defined by `deftype` or `defrecord`) and the rest are the names of its members, in the order they were defined.
 
 # Examples
 
