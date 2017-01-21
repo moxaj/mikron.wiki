@@ -12,7 +12,7 @@ java                                                  | ✔       |         | �
 [octet](https://github.com/funcool/octet)             | ✔       | ✔       | ✔   | ✔    |
 [abracad](https://github.com/damballa/abracad)        | ✔       | ✔       | ✔   |      | wrapper around [Apache Avro](https://avro.apache.org/)
 [mikron](https://github.com/moxaj/mikron)             | ✔       | ✔       | ✔   | ✔    |
-[protobuf](https://github.com/google/protobuf)        | ✔       | ✔       | ✔   |      |
+[protobuf](https://github.com/google/protobuf)        | ✔       | ✔       | ✔   |      | used with interop
 
 # Schemas and data
 
