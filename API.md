@@ -1,1 +1,1 @@
-Public API documentation available at TODO
+Auto-generated documentation available at http://moxaj.github.io/mikron.
