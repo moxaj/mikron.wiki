@@ -2,17 +2,17 @@
 
 method                                                | binary? | schema? | clj | cljs | notes
 ----------------------------------------------------- | ------- | ------- | --- | ---- | ------------------------------------------------------
-java                                                  | ✔       |         | ✔   |      | standard java serialization
-[edn](https://github.com/clojure/tools.reader)        |         |         | ✔   | ✔    | `pr-str` + `read-string`
-[cheshire/json](https://github.com/dakrone/cheshire)  |         |         | ✔   |      |
-[cheshire/smile](https://github.com/dakrone/cheshire) | ✔       |         | ✔   |      |
-[nippy](https://github.com/ptaoussanis/nippy)         | ✔       |         | ✔   |      |
-[transit](https://github.com/cognitect/transit-clj)   |         |         | ✔   | ✔    |
-[gloss](https://github.com/ztellman/gloss)            | ✔       | ✔       | ✔   |      |
-[octet](https://github.com/funcool/octet)             | ✔       | ✔       | ✔   | ✔    |
-[abracad](https://github.com/damballa/abracad)        | ✔       | ✔       | ✔   |      | wrapper around [Apache Avro](https://avro.apache.org/)
-[mikron](https://github.com/moxaj/mikron)             | ✔       | ✔       | ✔   | ✔    |
-[protobuf](https://github.com/google/protobuf)        | ✔       | ✔       | ✔   |      | used with interop
+java                                                  | x       |         | x   |      | standard java serialization
+[edn](https://github.com/clojure/tools.reader)        |         |         | x   | x    | `pr-str` + `read-string`
+[cheshire/json](https://github.com/dakrone/cheshire)  |         |         | x   |      |
+[cheshire/smile](https://github.com/dakrone/cheshire) | x       |         | x   |      |
+[nippy](https://github.com/ptaoussanis/nippy)         | x       |         | x   |      |
+[transit](https://github.com/cognitect/transit-clj)   |         |         | x   | x    |
+[gloss](https://github.com/ztellman/gloss)            | x       | x       | x   |      |
+[octet](https://github.com/funcool/octet)             | x       | x       | x   | x    |
+[abracad](https://github.com/damballa/abracad)        | x       | x       | x   |      | wrapper around [Apache Avro](https://avro.apache.org/)
+[mikron](https://github.com/moxaj/mikron)             | x       | x       | x   | x    |
+[protobuf](https://github.com/google/protobuf)        | x       | x       | x   |      | used with interop
 
 # Schemas and data
 
@@ -20,7 +20,13 @@ Schemas available at `mikron.benchmark.schema`, data at `mikron.benchmark.data`.
 
 # Results
 
-TODO
+## [`doubles`](https://github.com/moxaj/mikron/blob/master/benchmark/cljc/mikron/benchmark/schema.cljc#L10)
+
+## [`quartet`](https://github.com/moxaj/mikron/blob/master/benchmark/cljc/mikron/benchmark/schema.cljc#L17)
+
+## [`snapshot`](https://github.com/moxaj/mikron/blob/master/benchmark/cljc/mikron/benchmark/schema.cljc#L34)
+
+## [`snapshot2`](https://github.com/moxaj/mikron/blob/master/benchmark/cljc/mikron/benchmark/schema.cljc#L69)
 
 # Notes
 
@@ -29,5 +35,3 @@ TODO
 - if you believe there's a better way of using library x, please submit a PR!
 
 - JVM benchmarks done by [criterium](https://github.com/hugoduncan/criterium)
-
-- diagrams courtesy of [proto-repl-charts](https://atom.io/packages/proto-repl-charts)
