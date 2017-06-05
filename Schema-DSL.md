@@ -430,7 +430,7 @@ Some of these constraints can be overcome with [*templates*](#built-in-templates
 (let [schema-1 (schema [:record {:a :int}])
       schema-2 (schema [:record {:b :long}])
       schema-3 (schema [:record {:c :keyword, :d :string}])]
-  #mikron/merged [schema-1 schema-2 schema-3])
+  (schema #mikron/merged [schema-1 schema-2 schema-3]))
 ```
 
 # Custom templates
