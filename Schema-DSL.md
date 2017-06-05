@@ -436,25 +436,3 @@ Some of these constraints can be overcome with [*templates*](#built-in-templates
 # Custom templates
 
 *Here be dragons*
-
-# Further examples
-
-```clojure
-
-(defschema ::coord [:tuple [:float :float]])
-
-(defschema ::polygon [:record {:coords [:vector ::coord])]}
-
-(defschema ::circle [:record {:center ::coord, :radius :float}])
-
-(defschema ::shape [:multi #(some? (:center %)) {true ::circle, false ::polygon}])
-
-
-(defschema ::date [:wrapped #(.getTime ^Date %) #(Date. %) :long])
-
-
-(defrecord Person [name age quote])
-
-(defschema ::person [:record {:type [Person name age quote]
-                             {:name :string, :age :ubyte, :quote :string}}])
-```
