@@ -20,7 +20,7 @@ The functions which let you create actual schema instances (`mikron.runtime.core
 (schema [:record (zipmap [:a :b :c] [:string :long :byte])])
 ```
 
-Some of these constraints can be overcome with [*templates*](#custom-templates) or `eval` + `mikron.runtime.core/schema*` (if any eval-like function is exposed in your environment). These are advanced topics however, so tread carefully.
+Some of these constraints can be overcome with [*templates*](#built-in-templates) or `eval` + `mikron.runtime.core/schema*` (if any eval-like function is exposed in your environment). These are advanced topics however, so tread carefully.
 
 > Note: each code sample below makes the assumption that `mikron.runtime.core` is required and all of its functions are referred.
 
