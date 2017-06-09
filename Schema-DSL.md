@@ -256,7 +256,7 @@ Some of these constraints can be overcome with [*templates*](#built-in-templates
   - `pre` and `post` resolve to are arbitrary functions (instances of `IFn`)
   - `schema` is a reference to a valid schema
 
-**Semantics:** any value which, with functions `pre` and `post`, can be mapped to another value which conforms to `schema`
+**Semantics:** any value which, with functions `pre` and `post`, can be mapped to and from another value (respectively) which conforms to `schema`
 
 **Size:** the size of `schema`
 
@@ -378,7 +378,7 @@ Some of these constraints can be overcome with [*templates*](#built-in-templates
   - `type` is a vector of symbols
   - `schemas` is a literal map from keywords to references to valid schemas
 
-**Semantics:** a record with fields as specified in `schemas`. If `type` is specified, it must be a vector of symbols where the first symbol is the name of the type (defined with either `defrecord` or `deftype`) and the rest are the symbols used to represent its fields (in the exact same order, none omitted)
+**Semantics:** a record with fields as specified in `schemas`. If `type` is specified, it must be a vector of symbols where the first symbol is the name of the type (defined with either `defrecord` or `deftype`) and the rest are the symbols used to represent its fields (in the exact same order, none omitted).
 
 **Size:** the sum of the sizes of each schema in `schemas`
 
