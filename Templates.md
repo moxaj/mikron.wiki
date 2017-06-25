@@ -1,8 +1,6 @@
-# Templates
-
 Templates are functions which expand their arguments to schema definitions at compile time.
 
-## Built-in templates
+# Built-in templates
 
 #### `:merged`
 
