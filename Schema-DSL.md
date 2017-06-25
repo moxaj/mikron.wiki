@@ -20,7 +20,7 @@ The functions which let you create actual schema instances (`mikron.runtime.core
 (schema [:record (zipmap [:a :b :c] [:string :long :byte])])
 ```
 
-Some of these constraints can be overcome with [*templates*](#built-in-templates) or `eval` + `mikron.runtime.core/schema*` (if any eval-like function is exposed in your environment). These are advanced topics however, so tread carefully.
+Some of these constraints can be overcome with [*templates*](https://github.com/moxaj/mikron/wiki/Templates) or `eval` + `mikron.runtime.core/schema*` (if any eval-like function is exposed in your environment). These are advanced topics however, so tread carefully.
 
 > Note: each code sample below makes the assumption that `mikron.runtime.core` is required and all of its functions are referred.
 
@@ -412,27 +412,3 @@ Some of these constraints can be overcome with [*templates*](#built-in-templates
 ```clojure
 [:tuple [:byte :keyword :keyword]]
 ```
-
-# Built-in templates
-
-#### `#mikron/merged`
-
-**Syntax:** `#mikron/merged schemas`, where
-  - `schemas` is a vector of references to valid schemas
-
-**Semantics:** a record which is the 'union' of each schema in `schemas`. Note, however, that duplicate fields will be packed as many times as they appear.
-
-**Size:** the sum of sizes of each schema in `schemas`
-
-**Examples:**
-
-```clojure
-(let [schema-1 (schema [:record {:a :int}])
-      schema-2 (schema [:record {:b :long}])
-      schema-3 (schema [:record {:c :keyword, :d :string}])]
-  (schema #mikron/merged [schema-1 schema-2 schema-3]))
-```
-
-# Custom templates
-
-*Here be dragons*
