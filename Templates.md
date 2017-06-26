@@ -1,4 +1,4 @@
-Templates are functions which expand their arguments to schema definitions at compile time.
+Templates are functions which expand their arguments to schema definitions at compile time. As with schemas, they are named and referenced by qualified keywords.
 
 # Built-in templates
 
