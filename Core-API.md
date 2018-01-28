@@ -107,7 +107,7 @@ Serializes a value.
 - `schema`: either
   * a reified schema (see `Case A` and `Case B`)
   * a qualified keyword to which a schema was registered via `mikron/defschema` (see `Case B`)
-- `value`: a value to serialize, must conform to `schema`, may be wrapped in `mikron/DiffedValue` (see [Diffing and undiffing](#Diffing-and-undiffing))
+- `value`: a value to serialize, must conform to `schema`, may be wrapped in `mikron/DiffedValue` (see [Diffing and undiffing](#diffing-and-undiffing))
 - return value:
   * syntax: an instance of `byte[]` (Clojure) or [`ArrayBuffer`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) (ClojureScript)
   * semantics: `value` serialized to a binary value
@@ -140,7 +140,7 @@ Serializes a value.
 
 ##### Notes
 
-Not thread safe. If you wish to run multiple `pack`s in parallel, use [`mikron/allocate-buffer`](#mikron/allocate-buffer) and [`mikron/with-buffer`](#mikron/with-buffer).
+Not thread safe. If you wish to run multiple `pack`s in parallel, use [`mikron/allocate-buffer`](#mikronallocate-buffer) and [`mikron/with-buffer`](#mikronwith-buffer).
 
 ---
 
@@ -152,7 +152,7 @@ Deserializes a serialized value.
 
 `(mikron/unpack schema binary)`
 
-- `schema`: same as in [`mikron/pack`](#mikron/pack)
+- `schema`: same as in [`mikron/pack`](#mikronpack)
 - `binary`:
   * syntax: a binary value (an instance of `byte[]` (Clojure) or [`ArrayBuffer`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) (ClojureScript))
   * semantics: the value from which to reconstruct a value conforming to `schema`
@@ -287,7 +287,7 @@ Checks whether the given value conforms to the schema or not.
 
 `(mikron/valid? schema value)`
 
-- `schema`: same as in [`mikron/pack`](#mikron/pack)
+- `schema`: same as in [`mikron/pack`](#mikronpack)
 - `value`:
   * syntax: anything
   * semantics: the value whose conformance to check
@@ -313,7 +313,7 @@ Checks whether the given value conforms to the schema or not.
 
 `(mikron/gen schema)`
 
-- `schema`: same as in [`mikron/pack`](#mikron/pack)
+- `schema`: same as in [`mikron/pack`](#mikronpack)
 - return value:
   * syntax: a value which conforms to `schema`
   * semantics: the freshly generated value
@@ -341,7 +341,7 @@ Calculates the difference (in some sense) between two values.
 
 ##### Arguments
 
-- `schema`: same as in [`mikron/pack`](#mikron/pack)
+- `schema`: same as in [`mikron/pack`](#mikronpack)
 - `value-1`:
   * syntax: a value which conforms to `schema`
   * semantics: the __old__ value
@@ -374,7 +374,7 @@ Restores a value from an original value and a calculated difference.
 
 `(mikron/undiff* schema value-1 value-2)`
 
-- `schema`: same as in [`mikron/pack`](#mikron/pack)
+- `schema`: same as in [`mikron/pack`](#mikronpack)
 - `value-1`:
   * syntax: a value which conforms to `schema`
   * semantics: the __old__ value
@@ -411,7 +411,7 @@ Same as `mikron/diff*`, but also wraps the returned value in `mikron/DiffedValue
 
 `(mikron/diff schema value-1 value-2)`
 
-- `schema`: same as in [`mikron/pack`](#mikron/pack)
+- `schema`: same as in [`mikron/pack`](#mikronpack)
 - `value-1`:
   * syntax: a value which conforms to `schema`
   * semantics: the __old__ value
@@ -443,7 +443,7 @@ Same as `mikron/undiff*`, but expects the diffed value to be an instance of `mik
 
 `(mikron/undiff schema value-1 value-2)`
 
-- `schema`: same as in [`mikron/pack`](#mikron/pack)
+- `schema`: same as in [`mikron/pack`](#mikronpack)
 - `value-1`:
   * syntax: a value which conforms to `schema`
   * semantics: the __old__ value
