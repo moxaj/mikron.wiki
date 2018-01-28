@@ -92,6 +92,8 @@ To work around this, you can either define and invoke your own macro:
 ;; => <reified schema instance>
 ```
 
+Note however that in self-hosted ClojureScript, vars referenced in the marked expressions must be defined in seperate compilation stages (ie. namespaces).
+
 ## Packing and unpacking
 
 #### `mikron/pack`
