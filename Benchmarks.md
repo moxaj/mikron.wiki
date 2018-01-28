@@ -16,7 +16,7 @@ java                                                  | x       |         | x   
 
 # Schemas and data
 
-Schemas available at `mikron.benchmark.schema`, data at `mikron.benchmark.data`.
+Schema definitions can be found in the `mikron.benchmark.schema` namespaces, data in the `mikron.benchmark.data` namespace.
 
 # Results
 
@@ -34,4 +34,4 @@ Schemas available at `mikron.benchmark.schema`, data at `mikron.benchmark.data`.
 
 - if you believe there's a better way of using library x, please submit a PR!
 
-- JVM benchmarks done by [criterium](https://github.com/hugoduncan/criterium)
+- JVM benchmarks are done by [criterium](https://github.com/hugoduncan/criterium)

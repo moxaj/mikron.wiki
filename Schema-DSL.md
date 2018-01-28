@@ -1,230 +1,262 @@
-This page describes the building blocks from which you can assemble your schemas.
-
-Each built-in schema has syntax of `[name options & args]` (you may recognize this from [Hiccup](https://github.com/weavejester/hiccup)), where:
- - `name` is the name of the schema (like `:int` or `:list`)
- - `options` is an optional map of schema-specific options
- - `& args` is list of schema-specific positional parameters
+This page describes the building blocks from which you can assemble your schemas. Each built-in schema has syntax of `[name options & args]` (you may recognize this from [Hiccup](https://github.com/weavejester/hiccup)), where:
+- `name` is the name of the schema (like `:int` or `:list`)
+- `options` is an optional map of schema-specific options
+- `& args` is list of schema-specific positional parameters
 
 Furthermore, if a schema has no positional parameters and you wish to omit the `options` parameter, you may represent the schema solely with its `name`. Therefore, as the `:int` schema has no positional parameters, all of the following have the same semantics:
- - `[:int {}]`
- - `[:int]`
- - `:int`
+- `[:int {}]`
+- `[:int]`
+- `:int`
 
-Schemas can be nested arbitrarily, where possible. Circular references are allowed, though be aware that the generator can run into a stack overflow error if no nested schemas can 'terminate'.
-
-The functions which let you create actual schema instances (`mikron.runtime.core/schema` and `mikron.runtime.core/defschema`) are macros and expect most inputs to be compile-time literals (for performance reasons). This means that the following examples are illegal and will throw at compile time:
+Schemas can be nested arbitrarily. Circular references are allowed, though be aware that the generator can overflow the stack if no nested schemas can 'terminate':
 
 ```clojure
-(schema (identity :int))
+(mikron/gen (mikron/schema ::foo [:tuple [:byte ::foo]]))
+;; => stack overflow
 
-(schema [:record (zipmap [:a :b :c] [:string :long :byte])])
+(defschema ::foo-1 [:tuple [:byte ::foo-2]])
+(defschema ::foo-2 [:tuple [:byte ::foo-1]])
+
+(mikron/gen ::foo-1)
+;; => stack overflow
 ```
 
+In this document, *valid schema* can stand for either:
 
-> Note: each code sample below makes the assumption that `mikron.runtime.core` is required and all of its functions are referred.
+- a symbol which refers to a reified schema
+- an inline schema definition (like `[:tuple [...]]`)
+- a qualified keyword.
 
 # Built-in schemas
 
 #### `:byte`
 
-**Syntax:** `[:byte {}]`
+##### Syntax
 
-**Semantics:** 8-bit signed integer, range *[-2<sup>7</sup> 2<sup>7</sup>-1]*
+`[:byte {}]`
 
-**Size:** 1 byte
+##### Semantics
+
+8-bit signed integer
 
 ---
 
 #### `:ubyte`
 
-**Syntax:** `[:ubyte {}]`
+##### Syntax
 
-**Semantics:** 8-bit unsigned integer, range *[0 2<sup>8</sup>-1]*
+`[:ubyte {}]`
 
-**Size:** 1 byte
+##### Semantics
+
+8-bit unsigned integer
 
 ---
 
 #### `:short`
 
-**Syntax:** `[:short {}]`
+##### Syntax
 
-**Semantics:** 16-bit signed integer, range *[-2<sup>15</sup> 2<sup>15</sup>-1]*
+`[:short {}]`
 
-**Size:** 2 bytes
+##### Semantics
+
+16-bit signed integer
 
 ---
 
 #### `:ushort`
 
-**Syntax:** `[:ushort {}]`
+##### Syntax
 
-**Semantics:** 16-bit unsigned integer, range *[0 2<sup>16</sup>-1]*
+`[:ushort {}]`
 
-**Size:** 2 bytes
+##### Semantics
+
+16-bit unsigned integer
 
 ---
 
 #### `:int`
 
-**Syntax:** `[:int {}]`
+##### Syntax
 
-**Semantics:** 32-bit signed integer, range *[-2<sup>31</sup> 2<sup>31</sup>-1]*
+`[:int {}]`
 
-**Size:** 4 bytes
+##### Semantics
+
+32-bit signed integer
 
 ---
 
 #### `:uint`
 
-**Syntax:** `[:uint {}]`
+##### Syntax
 
-**Semantics:** 32-bit unsigned integer, range *[0 2<sup>32</sup>-1]*
+`[:uint {}]`
 
-**Size:** 4 bytes
+##### Semantics
+
+32-bit unsigned integer
 
 ---
 
 #### `:long`
 
-**Syntax:** `[:long {}]`
+##### Syntax
 
-**Semantics:** 64-bit signed integer, range *[-2<sup>63</sup> 2<sup>63</sup>-1]*
+`[:long {}]`
 
-**Size:** 8 bytes
+##### Semantics
+
+64-bit signed integer
 
 ---
 
 #### `:varint`
 
-**Syntax:** `[:varint {}]`
+##### Syntax
 
-**Semantics:** variable length encoded integer
+`[:varint {}]`
 
-**Size:** 1-8 bytes
+##### Semantics
+
+variable length encoded integer
 
 ---
 
 #### `:float`
 
-**Syntax:** `[:float {}]`
+##### Syntax
 
-**Semantics:** 32-bit floating point number
+`[:float {}]`
 
-**Size:** 4 bytes
+##### Semantics
+
+32-bit floating point number
 
 ---
 
 #### `:double`
 
-**Syntax:** `[:double {}]`
+##### Syntax
 
-**Semantics:** 64-bit floating point number
+`[:double {}]`
 
-**Size:** 8 bytes
+##### Semantics
+
+64-bit floating point number
 
 ---
 
 #### `:char`
 
-**Syntax:** `[:char {}]`
+##### Syntax
 
-**Semantics:** unicode character
+`[:char {}]`
 
-**Size:** 4 bytes
+##### Semantics
+
+unicode character
 
 ---
 
 #### `:boolean`
 
-**Syntax:** `[:boolean {}]`
+##### Syntax
 
-**Semantics:** boolean
+`[:boolean {}]`
 
-**Size:** 1 bit (every 8 are packed together into a single byte)
+##### Semantics
+
+either `true` or `false`
 
 ---
 
 #### `:binary`
 
-**Syntax:** `[:binary {}]`
+##### Syntax
 
-**Semantics:** binary blob, `byte[]` (Clojure) or [`js/ArrayBuffer`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) (ClojureScript)
+`[:binary {}]`
 
-**Size:** length (as `:varint`) + the size of the binary
+##### Semantics
+
+binary blob, `byte[]` (Clojure) or [`ArrayBuffer`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) (ClojureScript)
 
 ---
 
 #### `:nil`
 
-**Syntax:** `[:nil {}]`
+##### Syntax
 
-**Semantics:** the literal `nil`
+`[:nil {}]`
 
-**Size:** 0 bytes
+##### Semantics
 
----
-
-#### `:ignored`
-
-**Syntax:** `[:ignored {}]`
-
-**Semantics:** any value (will be ignored by the processors)
-
-**Size:** 0 bytes
+the literal `nil`
 
 ---
 
 #### `:string`
 
-**Syntax:** `[:string {}]`
+##### Syntax
 
-**Semantics:** string
+`[:string {}]`
 
-**Size:** the length of the string (as `:varint`) + the utf-8 encoded size
+##### Semantics
+
+a regular Clojure(Script) string
 
 ---
 
 #### `:keyword`
 
-**Syntax:** `[:keyword {}]`
+##### Syntax
 
-**Semantics:** edn keyword (may be namespaced)
+`[:keyword {}]`
 
-**Size:** the size of the keyword encoded as a `:string`
+##### Semantics
+
+a regular Clojure(Script) keyword, can be namespaced
 
 ---
 
 #### `:symbol`
 
-**Syntax:** `[:symbol {}]`
+##### Syntax
 
-**Semantics:** edn symbol (may be namespaced)
+`[:symbol {}]`
 
-**Size:** the size of the symbol encoded as a `:string`
+##### Semantics
+
+a regular Clojure(Script) symbol, can be namespaced
 
 ---
 
 #### `:any`
 
-**Syntax:** `[:any {}]`
+##### Syntax
 
-**Semantics:** any edn value
+`[:any {}]`
 
-**Size:** the size of `(pr-str value)` encoded as a `:string`
+##### Semantics
+
+any value, ignored by the processors
 
 ---
 
 #### `:enum`
 
-**Syntax:** `[:enum {} enum-values]`, where
-  - `enum-values` is a literal map of keywords
+##### Syntax
 
-**Semantics:** a keyword from a pre-defined set
+`[:enum {} enum-values]`, where
+  - `enum-values` is a set of keywords
 
-**Size:** 1-8 bytes (depends on the size of `enum-values`)
+##### Semantics
 
-**Examples:**
+a keyword from a predefined set
+
+##### Examples
 
 ```clojure
 [:enum #{:a :b :c :d}]
@@ -234,14 +266,16 @@ The functions which let you create actual schema instances (`mikron.runtime.core
 
 #### `:optional`
 
-**Syntax:** `[:optional {} schema]`, where
-  - `schema` is a reference to a valid schema
+##### Syntax
 
-**Semantics:** the literal `nil` or any value which conforms to `schema`
+`[:optional {} schema]`, where
+  - `schema` is a valid schema
 
-**Size:** 0 bytes if `nil`, the size of `schema` otherwise
+##### Semantics
 
-**Examples:**
+the literal `nil` or any value which conforms to `schema`
+
+##### Examples
 
 ```clojure
 [:optional :string]
@@ -251,17 +285,20 @@ The functions which let you create actual schema instances (`mikron.runtime.core
 
 #### `:wrapped`
 
-**Syntax:** `[:wrapped {} pre post schema]`, where
-  - `pre` and `post` resolve to are arbitrary functions (instances of `IFn`)
-  - `schema` is a reference to a valid schema
+##### Syntax
 
-**Semantics:** any value which, with functions `pre` and `post`, can be mapped to and from another value (respectively) which conforms to `schema`
+`[:wrapped {} pre post schema]`, where
+  - `pre` and `post` resolve to arbitrary functions
+  - `schema` is a valid schema
 
-**Size:** the size of `schema`
+##### Semantics
 
-**Examples:**
+any value which, with functions `pre` and `post`, can be mapped to and from another value (respectively) which conforms to `schema`
+
+##### Examples
 
 ```clojure
+;; Date values don't travel directly on the wire, convert them to and from longs instead
 (defn date->long ^long [^java.util.Date date]
   (.getTime date))
 
@@ -275,15 +312,17 @@ The functions which let you create actual schema instances (`mikron.runtime.core
 
 #### `:multi`
 
-**Syntax:** `[:multi {} selector schemas]`, where
-  - `selector` resolves to an arbitrary function (an instance of `IFn`)
-  - `schemas` is a map from arbitrary values to references to valid schemas
+##### Syntax
 
-**Semantics:** a value whose actual schema will be selected at runtime by the `selector` function
+`[:multi {} selector schemas]`, where
+  - `selector` resolves to an arbitrary function
+  - `schemas` is a map from arbitrary values to valid schemas
 
-**Size:** the size of the schema selected at runtime
+##### Semantics
 
-**Examples:**
+a value whose actual schema will be selected at runtime by the `selector` function
+
+##### Examples
 
 ```clojure
 (defn selector [value]
@@ -301,14 +340,16 @@ The functions which let you create actual schema instances (`mikron.runtime.core
 
 #### `:list`
 
-**Syntax:** `[:list {} schema]`, where
-  - `schema` is a reference to a valid schema
+##### Syntax
 
-**Semantics:** a list of values, where each conforms to `schema`
+`[:list {} schema]`, where
+  - `schema` is a valid schema
 
-**Size:** the length of the list (as `:varint`) + (length * the size of `schema`)
+##### Semantics
 
-**Examples:**
+a list of values, where each conforms to `schema`
+
+##### Examples
 
 ```clojure
 [:list :int]
@@ -318,14 +359,16 @@ The functions which let you create actual schema instances (`mikron.runtime.core
 
 #### `:vector`
 
-**Syntax:** `[:vector {} schema]`, where
-  - `schema` is a reference to a valid schema
+##### Syntax
 
-**Semantics:** a vector of values, where each conforms to `schema`
+`[:vector {} schema]`, where
+  - `schema` is a valid schema
 
-**Size:** the length of the vector (as `:varint`) + (length * the size of `schema`)
+##### Semantics
 
-**Examples:**
+a vector of values, where each conforms to `schema`
+
+##### Examples
 
 ```clojure
 [:vector :long]
@@ -335,15 +378,17 @@ The functions which let you create actual schema instances (`mikron.runtime.core
 
 #### `:set`
 
-**Syntax:** `[:set {:sorted-by sorter} schema]`, where
-  - `sorter` resolves to an arbitrary function (an instance of `IFn`)
-  - `schema` is a reference to a valid schema
+##### Syntax
 
-**Semantics:** a set of values, where each conforms to `schema`, optionally sorted by `sorter`
+`[:set {:sorted-by sorter} schema]`, where
+  - `sorter` resolves to an arbitrary function
+  - `schema` is a valid schema
 
-**Size:** the length of the set (as `:varint`) + (length * the size of `schema`)
+##### Semantics
 
-**Examples:**
+a set of values, where each conforms to `schema`, optionally sorted by `sorter`
+
+##### Examples
 
 ```clojure
 [:set :keyword]
@@ -354,15 +399,17 @@ The functions which let you create actual schema instances (`mikron.runtime.core
 
 #### `:map`
 
-**Syntax:** `[:map {:sorted-by sorter} key-schema value-schema]`, where
-  - `sorter` resolves to an arbitrary function (an instance of `IFn`)
-  - `key-schema` and `value-schema` are references to valid schemas
+##### Syntax
 
-**Semantics:** a map from keys, each conforming to `key-schema`, to values, each conforming to `value-schema`, optionally sorted by `sorter`
+`[:map {:sorted-by sorter} key-schema value-schema]`, where
+  - `sorter` resolves to an arbitrary function
+  - `key-schema` and `value-schema` are valid schemas
 
-**Size:** the length of the map (as `:varint`) + (length * (the size of `key-schema` + `value-schema`))
+##### Semantics
 
-**Examples:**
+a map from keys, each conforming to `key-schema`, to values, each conforming to `value-schema`, optionally sorted by `sorter`
+
+##### Examples
 
 ```clojure
 [:map :keyword :short]
@@ -373,15 +420,17 @@ The functions which let you create actual schema instances (`mikron.runtime.core
 
 #### `:record`
 
-**Syntax:** `[:record {:type type} schemas]`, where
+##### Syntax
+
+`[:record {:type type} schemas]`, where
   - `type` is a vector of symbols
-  - `schemas` is a literal map from keywords to references to valid schemas
+  - `schemas` is a map from keywords to valid schemas
 
-**Semantics:** a record with fields as specified in `schemas`. If `type` is specified, it must be a vector of symbols where the first symbol is the name of the type (defined with either `defrecord` or `deftype`) and the rest are the symbols used to represent its fields (in the exact same order, none omitted).
+##### Semantics
 
-**Size:** the sum of the sizes of each schema in `schemas`
+a record with fields as specified in `schemas`. If `type` is specified, it must be a vector of symbols where the first symbol is the name of the type (defined with either `defrecord` or `deftype`) and the rest are the symbols used to represent its fields (in the exact same order, none omitted).
 
-**Examples:**
+##### Examples
 
 ```clojure
 [:record {:a :int
@@ -390,8 +439,8 @@ The functions which let you create actual schema instances (`mikron.runtime.core
 (defrecord Foo [a b c])
 
 [:record {:type [Foo a b c]}
-         {:a :int    
-          ;; we don't care about :b!
+         {:a :int
+          :b :byte
           :c :long}]
 ```
 
@@ -399,14 +448,16 @@ The functions which let you create actual schema instances (`mikron.runtime.core
 
 #### `:tuple`
 
-**Syntax:** `[:tuple {} schemas]`, where
-  - `schemas` is a vector of references to valid schemas
+##### Syntax
 
-**Semantics:** a tuple with schemas `schemas`, in order.
+`[:tuple {} schemas]`, where
+  - `schemas` is a vector of valid schemas
 
-**Size:** the sum of sizes of each schema in `schemas`
+##### Semantics
 
-**Examples:**
+a tuple with schemas `schemas`, in order.
+
+##### Examples
 
 ```clojure
 [:tuple [:byte :keyword :keyword]]
