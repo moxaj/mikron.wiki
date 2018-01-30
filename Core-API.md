@@ -232,7 +232,7 @@ Sets the buffer instance used by `mikron/pack` and evaluates each instruction in
 
 #### `mikron/set-byte-buffer-factory!`
 
-Sets the byte buffer factory globally (for all threads). If, for whatever reason, you'd like to use your own `mikron.buffer/IMikronByteBuffer` implementation (consider this an advanced use case, see the docstrings and good luck ^^), call this once your application loads. All subsequent buffer allocations (via `mikron/allocate-buffer`) or wraps (via `mikron/unpack`) will use the current byte buffer factory.
+Sets the byte buffer factory globally (for all threads). If, for whatever reason, you'd like to use your own `mikron.buffer/IMikronByteBuffer` implementation, call this once your application loads. All subsequent buffer allocations (via `mikron/allocate-buffer`) or wraps (via `mikron/unpack`) will use the current byte buffer factory.
 
 ##### Signature
 
