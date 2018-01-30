@@ -349,7 +349,7 @@ Calculates the difference (in some sense) between two values.
   * syntax: a value which conforms to `schema`
   * semantics: the __new__ value
 - return value:
-  * syntax: a value whose parts are either `:mikron/nil` or conform to the appropriate subschema
+  * syntax: a value whose parts are either equal to `:mikron/nil` or conform to the appropriate subschema
   * semantics: the value which represents the difference between `value-1` and `value-2`
 
 ##### Examples
