@@ -85,7 +85,7 @@ To work around this, you can either define and invoke your own macro:
 ;; => <reified schema instance>
 ```
 
-... or make use of an __e̸xp͏͏̀e͟r͜͝҉i̛͟m͏̕͟e̶nta̧l__ feature which allows you to evaluate parts of the macro input (symbols or lists) by marking them with an `^eval` tag:
+... or make use of an __e̸xp͏͏̀e͟r͜͝҉i̛͟m͏̕͟e̶nta̧l__ feature which allows you to evaluate parts of the macro input by marking them with an `^eval` tag:
 
 ```clojure
 (mikron/schema [:tuple ^eval (vec (repeat 16 :byte))])
