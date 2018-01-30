@@ -68,7 +68,7 @@ Reifies a schema definition and registers it globally with the given name.
 
 ---
 
-Both `mikron/schema` and `mikron/defschema` are macros, therefore receive their arguments unevaluated, thus the following example is not legal:
+Both `mikron/schema` and `mikron/defschema` are macros, therefore receive their arguments unevaluated, thus the following example will throw:
 
 ```clojure
 (mikron/schema [:tuple (vec (repeat 16 :byte))])
