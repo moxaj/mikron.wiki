@@ -106,7 +106,7 @@ Serializes a value.
 
 - `schema`: either
   * a reified schema (see `Case A` and `Case B`)
-  * a qualified keyword to which a schema was registered via `mikron/defschema` (see `Case B`)
+  * a qualified keyword to which a schema was registered via `mikron/defschema` (see `Case C`)
 - `value`: a value to serialize, must conform to `schema`, may be wrapped in `mikron/DiffedValue` (see [Diffing and undiffing](#diffing-and-undiffing))
 - return value:
   * syntax: an instance of `byte[]` (Clojure) or [`ArrayBuffer`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) (ClojureScript)
