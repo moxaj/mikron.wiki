@@ -1,4 +1,6 @@
-This page describes the building blocks from which you can assemble your schemas. Each built-in schema has syntax of `[name options & args]` (you may recognize this from [Hiccup](https://github.com/weavejester/hiccup)), where:
+This page describes the building blocks from which you can assemble your schemas. In the scope of this document, consider `mikron.runtime.core` implicitly loaded and aliased to `mikron`.
+
+Each built-in schema has syntax of `[name options & args]` (you may recognize this from [Hiccup](https://github.com/weavejester/hiccup)), where:
 - `name` is the name of the schema (like `:int` or `:list`)
 - `options` is an optional map of schema-specific options
 - `& args` is list of schema-specific positional parameters
@@ -39,6 +41,10 @@ In this document, *valid schema* can stand for either:
 
 8-bit signed integer
 
+##### Diff paths
+
+`true` to process, `false` to ignore
+
 ---
 
 #### `:ubyte`
@@ -50,6 +56,10 @@ In this document, *valid schema* can stand for either:
 ##### Semantics
 
 8-bit unsigned integer
+
+##### Diff paths
+
+`true` to process, `false` to ignore
 
 ---
 
@@ -63,6 +73,10 @@ In this document, *valid schema* can stand for either:
 
 16-bit signed integer
 
+##### Diff paths
+
+`true` to process, `false` to ignore
+
 ---
 
 #### `:ushort`
@@ -74,6 +88,10 @@ In this document, *valid schema* can stand for either:
 ##### Semantics
 
 16-bit unsigned integer
+
+##### Diff paths
+
+`true` to process, `false` to ignore
 
 ---
 
@@ -87,6 +105,10 @@ In this document, *valid schema* can stand for either:
 
 32-bit signed integer
 
+##### Diff paths
+
+`true` to process, `false` to ignore
+
 ---
 
 #### `:uint`
@@ -98,6 +120,10 @@ In this document, *valid schema* can stand for either:
 ##### Semantics
 
 32-bit unsigned integer
+
+##### Diff paths
+
+`true` to process, `false` to ignore
 
 ---
 
@@ -111,6 +137,10 @@ In this document, *valid schema* can stand for either:
 
 64-bit signed integer
 
+##### Diff paths
+
+`true` to process, `false` to ignore
+
 ---
 
 #### `:varint`
@@ -122,6 +152,10 @@ In this document, *valid schema* can stand for either:
 ##### Semantics
 
 variable length encoded integer
+
+##### Diff paths
+
+`true` to process, `false` to ignore
 
 ---
 
@@ -135,6 +169,10 @@ variable length encoded integer
 
 32-bit floating point number
 
+##### Diff paths
+
+`true` to process, `false` to ignore
+
 ---
 
 #### `:double`
@@ -146,6 +184,10 @@ variable length encoded integer
 ##### Semantics
 
 64-bit floating point number
+
+##### Diff paths
+
+`true` to process, `false` to ignore
 
 ---
 
@@ -159,6 +201,10 @@ variable length encoded integer
 
 unicode character
 
+##### Diff paths
+
+`true` to process, `false` to ignore
+
 ---
 
 #### `:boolean`
@@ -171,17 +217,9 @@ unicode character
 
 either `true` or `false`
 
----
+##### Diff paths
 
-#### `:binary`
-
-##### Syntax
-
-`[:binary {}]`
-
-##### Semantics
-
-binary blob, `byte[]` (Clojure) or [`ArrayBuffer`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) (ClojureScript)
+`true` to process, `false` to ignore
 
 ---
 
@@ -195,6 +233,26 @@ binary blob, `byte[]` (Clojure) or [`ArrayBuffer`](https://developer.mozilla.org
 
 the literal `nil`
 
+##### Diff paths
+
+always ignored
+
+---
+
+#### `:binary`
+
+##### Syntax
+
+`[:binary {}]`
+
+##### Semantics
+
+binary blob, `byte[]` (Clojure) or [`ArrayBuffer`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) (ClojureScript)
+
+##### Diff paths
+
+always ignored
+
 ---
 
 #### `:string`
@@ -206,6 +264,10 @@ the literal `nil`
 ##### Semantics
 
 a regular Clojure(Script) string
+
+##### Diff paths
+
+`true` to process, `false` to ignore
 
 ---
 
@@ -219,6 +281,10 @@ a regular Clojure(Script) string
 
 a regular Clojure(Script) keyword, can be namespaced
 
+##### Diff paths
+
+`true` to process, `false` to ignore
+
 ---
 
 #### `:symbol`
@@ -231,6 +297,10 @@ a regular Clojure(Script) keyword, can be namespaced
 
 a regular Clojure(Script) symbol, can be namespaced
 
+##### Diff paths
+
+`true` to process, `false` to ignore
+
 ---
 
 #### `:any`
@@ -242,6 +312,33 @@ a regular Clojure(Script) symbol, can be namespaced
 ##### Semantics
 
 any value, ignored by the processors
+
+##### Diff paths
+
+always ignored
+
+---
+
+#### `:constant`
+
+##### Syntax
+
+`[:constant {} constant-value]`, where
+  - `constant-value` is any value
+
+##### Semantics
+
+a constant value
+
+##### Diff paths
+
+`true` to process, `false` to ignore
+
+##### Examples
+
+```clojure
+(mikron/schema [:constant [42 {:foo "bar"}]])
+```
 
 ---
 
@@ -256,10 +353,14 @@ any value, ignored by the processors
 
 a keyword from a predefined set
 
+##### Diff paths
+
+`true` to process, `false` to ignore
+
 ##### Examples
 
 ```clojure
-[:enum #{:a :b :c :d}]
+(mikron/schema [:enum #{:a :b :c :d}])
 ```
 
 ---
@@ -275,10 +376,14 @@ a keyword from a predefined set
 
 the literal `nil` or any value which conforms to `schema`
 
+##### Diff paths
+
+the paths are interpreted for the subschema
+
 ##### Examples
 
 ```clojure
-[:optional :string]
+(mikron/schema [:optional :string])
 ```
 
 ---
@@ -295,6 +400,10 @@ the literal `nil` or any value which conforms to `schema`
 
 any value which, with functions `pre` and `post`, can be mapped to and from another value (respectively) which conforms to `schema`
 
+##### Diff paths
+
+the paths are interpreted for the subschema
+
 ##### Examples
 
 ```clojure
@@ -305,7 +414,7 @@ any value which, with functions `pre` and `post`, can be mapped to and from anot
 (defn long->date ^java.util.Date [^long time]
   (java.util.Date. time))
 
-[:wrapped date->long long->date :long]
+(mikron/schema [:wrapped date->long long->date :long])
 ```
 
 ---
@@ -322,6 +431,12 @@ any value which, with functions `pre` and `post`, can be mapped to and from anot
 
 a value whose actual schema will be selected at runtime by the `selector` function
 
+##### Diff paths
+
+- `true`: process, including all subvalues
+- `false`: ignore
+- map: keys are from the values returned by `selector`, values are subpaths for the appropriate subschemas
+
 ##### Examples
 
 ```clojure
@@ -331,9 +446,13 @@ a value whose actual schema will be selected at runtime by the `selector` functi
     (integer? value) :an-integer
     :else            :something-else))
 
-[:multi selector {:a-string       :string
-                  :an-integer     :varint
-                  :something-else :any}]
+(mikron/schema [:multi selector {:a-string       :string
+                                 :an-integer     :varint
+                                 :something-else :any}]
+  :diff-paths {:a-string   true
+               :an-integer false})
+               ;; something else is implicitly :false
+
 ```
 
 ---
@@ -349,10 +468,17 @@ a value whose actual schema will be selected at runtime by the `selector` functi
 
 a list of values, where each conforms to `schema`
 
+##### Diff paths
+
+- `true`: process, including all subvalues
+- `false`: ignore
+- map: the singular key `:all` mapped to the subpath for the subschema
+
 ##### Examples
 
 ```clojure
-[:list :int]
+(mikron/schema [:list :int]
+  :diff-path {:all true})
 ```
 
 ---
@@ -368,10 +494,17 @@ a list of values, where each conforms to `schema`
 
 a vector of values, where each conforms to `schema`
 
+##### Diff paths
+
+- `true`: process, including all subvalues
+- `false`: ignore
+- map: the single key `:all` mapped to the subpath for the subschema
+
 ##### Examples
 
 ```clojure
-[:vector :long]
+(mikron/schema [:vector :long]
+  :diff-path true) ;; equivalent to {:all true} in this case
 ```
 
 ---
@@ -388,11 +521,18 @@ a vector of values, where each conforms to `schema`
 
 a set of values, where each conforms to `schema`, optionally sorted by `sorter`
 
+a vector of values, where each conforms to `schema`
+
+##### Diff paths
+
+always ignored
+
 ##### Examples
 
 ```clojure
-[:set :keyword]
-[:set {:sorted-by >} :ubyte]
+(mikron/schema [:set :keyword])
+
+(mikron/schema [:set {:sorted-by >} :ubyte])
 ```
 
 ---
@@ -409,11 +549,47 @@ a set of values, where each conforms to `schema`, optionally sorted by `sorter`
 
 a map from keys, each conforming to `key-schema`, to values, each conforming to `value-schema`, optionally sorted by `sorter`
 
+##### Diff paths
+
+- `true`: process, including all subvalues
+- `false`: ignore
+- map: the single key `:all` mapped to the subpath for the value subschema
+
 ##### Examples
 
 ```clojure
-[:map :keyword :short]
-[:map {:sorted-by <} :byte :string]
+(mikron/schema [:map :keyword :short]
+  :diff-paths {:all true})
+
+(mikron/schema [:map {:sorted-by <} :byte :string])
+```
+
+---
+
+#### `:tuple`
+
+##### Syntax
+
+`[:tuple {} schemas]`, where
+  - `schemas` is a vector of valid schemas
+
+##### Semantics
+
+a tuple with schemas `schemas`, in order.
+
+##### Diff paths
+
+- `true`: process, including all subvalues
+- `false`: ignore
+- map: keys are tuple indices, values are subpaths for the appropriate subschemas
+
+##### Examples
+
+```clojure
+(mikron/schema [:tuple [:byte :keyword :keyword]]
+  :diff-paths {0 true
+               1 true
+               2 false})
 ```
 
 ---
@@ -430,6 +606,12 @@ a map from keys, each conforming to `key-schema`, to values, each conforming to 
 
 a record with fields as specified in `schemas`. If `type` is specified, it must be a vector of symbols where the first symbol is the name of the type (defined with either `defrecord` or `deftype`) and the rest are the symbols used to represent its fields (in the exact same order, none omitted).
 
+##### Diff paths
+
+- `true`: process, including all subvalues
+- `false`: ignore
+- map: keys are record keys, values are subpaths for the appropriate subschemas
+
 ##### Examples
 
 ```clojure
@@ -438,27 +620,12 @@ a record with fields as specified in `schemas`. If `type` is specified, it must 
 
 (defrecord Foo [a b c])
 
-[:record {:type [Foo a b c]}
-         {:a :int
-          :b :byte
-          :c :long}]
-```
+(mikron/schema [:record {:type [Foo a b c]}
+                        {:a :int
+                         :b :byte
+                         :c :long}]
+  :diff-paths {:a false
+               :b true
+               :c false})
 
----
-
-#### `:tuple`
-
-##### Syntax
-
-`[:tuple {} schemas]`, where
-  - `schemas` is a vector of valid schemas
-
-##### Semantics
-
-a tuple with schemas `schemas`, in order.
-
-##### Examples
-
-```clojure
-[:tuple [:byte :keyword :keyword]]
 ```
