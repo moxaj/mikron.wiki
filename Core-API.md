@@ -327,7 +327,7 @@ Checks whether the given value conforms to the schema or not.
 
 ## Diffing and undiffing
 
-All functions in this section depend on the `:diff` options provided at the schema definition (see [Schema options](https://github.com/moxaj/mikron/wiki/Schema-options)).
+All functions in this section depend on the `:diff-paths` options provided at the schema definition (see [Schema options](https://github.com/moxaj/mikron/wiki/Schema-options)).
 
 ---
 
@@ -355,7 +355,7 @@ Calculates the difference (in some sense) between two values.
 ##### Examples
 
 ```clojure
-(mikron/defschema ::x :int :diff true)
+(mikron/defschema ::x :int :diff-paths true)
 
 (mikron/diff* ::x 10 20)
 ;; => 20
@@ -388,7 +388,7 @@ Restores a value from an original value and a calculated difference.
 ##### Examples
 
 ```clojure
-(mikron/defschema ::x :int :diff true)
+(mikron/defschema ::x :int :diff-paths true)
 
 (->> 20
      (mikron/diff* ::x 10)
@@ -425,7 +425,7 @@ Same as `mikron/diff*`, but also wraps the returned value in `mikron/DiffedValue
 ##### Examples
 
 ```clojure
-(mikron/defschema ::x :int :diff true)
+(mikron/defschema ::x :int :diff-paths true)
 
 (->> 20
      (mikron/diff ::x 10)
@@ -457,7 +457,7 @@ Same as `mikron/undiff*`, but expects the diffed value to be an instance of `mik
 ##### Examples
 
 ```clojure
-(mikron/defschema ::x :int :diff true)
+(mikron/defschema ::x :int :diff-paths true)
 
 (->> 20
      (mikron/diff ::x 10)
