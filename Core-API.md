@@ -68,7 +68,7 @@ Reifies a schema definition and registers it globally with the given name.
 
 ---
 
-Both `mikron/schema` and `mikron/defschema` are macros, therefore receive their arguments unevaluated, thus the following example is not legal:
+Both `mikron/schema` and `mikron/defschema` are macros, therefore receive their arguments unevaluated, thus the following example will throw:
 
 ```clojure
 (mikron/schema [:tuple (vec (repeat 16 :byte))])
@@ -85,7 +85,7 @@ To work around this, you can either define and invoke your own macro:
 ;; => <reified schema instance>
 ```
 
-... or make use of an __e̸xp͏͏̀e͟r͜͝҉i̛͟m͏̕͟e̶nta̧l__ feature which allows you to evaluate parts of the macro input (symbols or lists) by marking them with an `^eval` tag:
+... or make use of an __e̸xp͏͏̀e͟r͜͝҉i̛͟m͏̕͟e̶nta̧l__ feature which allows you to evaluate parts of the macro input by marking them with an `^eval` tag:
 
 ```clojure
 (mikron/schema [:tuple ^eval (vec (repeat 16 :byte))])
@@ -106,7 +106,7 @@ Serializes a value.
 
 - `schema`: either
   * a reified schema (see `Case A` and `Case B`)
-  * a qualified keyword to which a schema was registered via `mikron/defschema` (see `Case B`)
+  * a qualified keyword to which a schema was registered via `mikron/defschema` (see `Case C`)
 - `value`: a value to serialize, must conform to `schema`, may be wrapped in `mikron/DiffedValue` (see [Diffing and undiffing](#diffing-and-undiffing))
 - return value:
   * syntax: an instance of `byte[]` (Clojure) or [`ArrayBuffer`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) (ClojureScript)
@@ -232,7 +232,7 @@ Sets the buffer instance used by `mikron/pack` and evaluates each instruction in
 
 #### `mikron/set-byte-buffer-factory!`
 
-Sets the byte buffer factory globally (for all threads). If, for whatever reason, you'd like to use your own `mikron.buffer/IMikronByteBuffer` implementation (consider this an advanced use case, see the docstrings and good luck ^^), call this once your application loads. All subsequent buffer allocations (via `mikron/allocate-buffer`) or wraps (via `mikron/unpack`) will use the current byte buffer factory.
+Sets the byte buffer factory globally (for all threads). If, for whatever reason, you'd like to use your own `mikron.buffer/IMikronByteBuffer` implementation, call this once your application loads. All subsequent buffer allocations (via `mikron/allocate-buffer`) or wraps (via `mikron/unpack`) will use the current byte buffer factory.
 
 ##### Signature
 
@@ -349,7 +349,7 @@ Calculates the difference (in some sense) between two values.
   * syntax: a value which conforms to `schema`
   * semantics: the __new__ value
 - return value:
-  * syntax: a value whose parts are either `:mikron/nil` or conform to the appropriate subschema
+  * syntax: a value whose parts are either equal to `:mikron/nil` or conform to the appropriate subschema
   * semantics: the value which represents the difference between `value-1` and `value-2`
 
 ##### Examples
